@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="ne">
+<head>
+  <meta charset="UTF-8">
+  <title>VAT Return - {{company.company_name_english}}</title>
+  <style>
+    body { font-family: Arial, sans-serif; max-width: 800px; margin: 0 auto; padding: 20px; }
+    h1 { text-align: center; font-size: 18px; }
+    h2 { font-size: 14px; border-bottom: 2px solid #333; padding-bottom: 4px; }
+    table { width: 100%; border-collapse: collapse; margin: 10px 0; }
+    th, td { border: 1px solid #333; padding: 6px 10px; text-align: left; }
+    th { background: #f0f0f0; font-size: 12px; }
+    td.amount { text-align: right; font-family: monospace; }
+    .header { text-align: center; margin-bottom: 20px; }
+    .header p { margin: 2px 0; font-size: 12px; }
+    .total-row { font-weight: bold; background: #ffffcc; }
+    .signatures { margin-top: 40px; display: flex; justify-content: space-between; }
+    .sign-box { width: 200px; text-align: center; border-top: 1px solid #333; padding-top: 5px; }
+  </style>
+</head>
+<body>
+  <div class="header">
+    <h1>मूल्य अभिवृद्धि कर प्रतिवेदन (VAT Return)</h1>
+    <p><strong>Inland Revenue Department, Government of Nepal</strong></p>
+  </div>
+
+  <table>
+    <tr><th>PAN</th><td>{{company.pan_number}}</td>
+        <th>Fiscal Year</th><td>{{company.fiscal_year.year_bs}}</td></tr>
+    <tr><th>Company Name</th><td colspan="3">{{company.company_name_nepali}} / {{company.company_name_english}}</td></tr>
+    <tr><th>Period</th><td colspan="3">Month: ________ (Nepali month)</td></tr>
+  </table>
+
+  <h2>Sales (Output)</h2>
+  <table>
+    <tr><th>Description</th><th>Amount (NPR)</th><th>VAT @ 13%</th></tr>
+    <tr><td>Domestic Sales</td><td class="amount">{{sales.domestic}}</td><td class="amount">{{sales.domestic_vat}}</td></tr>
+    <tr><td>Export Sales</td><td class="amount">{{sales.export}}</td><td class="amount">{{sales.export_vat}}</td></tr>
+    <tr class="total-row"><td>Total Output</td><td class="amount">{{sales.total}}</td><td class="amount">{{output_vat}}</td></tr>
+  </table>
+
+  <h2>Purchases (Input)</h2>
+  <table>
+    <tr><th>Description</th><th>Amount (NPR)</th><th>VAT @ 13%</th></tr>
+    <tr><td>Domestic Purchases</td><td class="amount">{{purchases.domestic}}</td><td class="amount">{{purchases.domestic_vat}}</td></tr>
+    <tr><td>Import Purchases</td><td class="amount">{{purchases.import}}</td><td class="amount">{{purchases.import_vat}}</td></tr>
+    <tr class="total-row"><td>Total Input</td><td class="amount">{{purchases.total}}</td><td class="amount">{{input_vat}}</td></tr>
+  </table>
+
+  <h2>Net VAT</h2>
+  <table>
+    <tr><td>Output VAT</td><td class="amount">{{output_vat}}</td></tr>
+    <tr><td>Input VAT (ITC)</td><td class="amount">{{input_vat}}</td></tr>
+    <tr class="total-row"><td>Net {{net_type}}</td><td class="amount">{{net_amount}}</td></tr>
+  </table>
+
+  <div class="signatures">
+    <div class="sign-box">Prepared by<br>Date: ________</div>
+    <div class="sign-box">Authorized Signatory<br>Date: ________</div>
+  </div>
+</body>
+</html>

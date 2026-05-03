@@ -1,0 +1,10 @@
+.DS_Store
+.env
+*.log
+node_modules/
+output/
+company.json
+__pycache__/
+evals-workspace/
+evals/.venv/
+evals/uv.lock

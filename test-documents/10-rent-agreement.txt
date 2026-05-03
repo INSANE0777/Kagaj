@@ -1,0 +1,42 @@
+RENTAL AGREEMENT
+(भाडा सम्झौता)
+━━━━━━━━━━━━━━━━━━━━━━━━
+
+Agreement No: RA-2082-001
+Date: 2082-01-01 (BS) / 2025-07-16 (AD)
+
+Landlord:
+  Name: Krishna Bahadur Maharjan
+  PAN: 223344556
+  Address: Patan, Lalitpur
+  Citizenship No: 31-01-78-00123
+
+Tenant:
+  Name: Digital Nepal Pvt Ltd
+  PAN: 556677889
+  Registration No: 12345/067
+  Address: Thapathali, Kathmandu
+
+Property Details:
+  Address: Office Space, 3rd Floor, Patan Dhoka
+  Area: 1,200 sq ft
+  Type: Commercial Office
+
+Terms:
+  Monthly Rent: NPR 65,000.00
+  Security Deposit: NPR 195,000.00 (3 months)
+  Lease Period: 2082-01-01 to 2084-12-30 (3 years)
+  Payment Due: 5th of each Nepali month
+  Annual Increment: 10%
+
+TDS Obligation:
+  Tenant shall deduct 10% TDS on rent payment
+  under Income Tax Act 2058, Section 88.
+  TDS = NPR 6,500.00 per month
+  Net payment to landlord = NPR 58,500.00 per month
+  TDS to be deposited to IRD by 25th of following month.
+
+Signatures:
+  Landlord: _________________
+  Tenant:   _________________
+  Witness:  _________________

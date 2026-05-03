@@ -1,0 +1,29 @@
+NATIONAL LIFE INSURANCE CO. LTD.
+PREMIUM RECEIPT
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Receipt No: NLI-2082-004567
+Date: 2082-02-10 (BS) / 2025-11-26 (AD)
+
+Policyholder: Maya Gurung
+PAN: 778899001
+Policy No: NL-2078-123456
+Policy Type: Endowment Plan
+
+Premium Details:
+  Annual Premium: NPR 35,000.00
+  Policy Term: 20 years
+  Sum Assured: NPR 10,00,000.00
+
+Payment:
+  Amount Paid: NPR 35,000.00
+  Payment Mode: Bank Transfer
+  Payment Date: 2082-02-10 (BS)
+
+Tax Benefit:
+  This premium qualifies for tax deduction under
+  Income Tax Act 2058, up to NPR 40,000 per year.
+  (Life insurance premium deduction)
+
+Status: PAID
+Next Due: 2083-02-10 (BS)

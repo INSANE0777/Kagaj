@@ -1,0 +1,139 @@
+{
+  "scenario": "NEPSE share sales with capital gains tax calculation",
+  "description": "An individual who sold multiple stocks on NEPSE during the fiscal year. Demonstrates 5% flat capital gains tax, bonus share treatment, and TDS reconciliation via broker.",
+  "taxpayer": {
+    "name": "Anita Gurung",
+    "pan": "445566778",
+    "status": "unmarried",
+    "residential_status": "resident"
+  },
+  "income": {
+    "employment": {
+      "employer": "Nepal Bank Ltd.",
+      "annual_gross_salary": 960000
+    },
+    "capital_gains": {
+      "listed_shares": [
+        {
+          "stock": "NABIL",
+          "type": "equity",
+          "quantity": 100,
+          "purchase_date": "2080-05-15",
+          "purchase_price_per_unit": 1800,
+          "total_cost": 180000,
+          "sale_date": "2081-10-20",
+          "sale_price_per_unit": 2200,
+          "total_proceeds": 220000,
+          "gain": 40000,
+          "tds_deducted": 2000
+        },
+        {
+          "stock": "NLIC",
+          "type": "bonus_shares",
+          "quantity": 50,
+          "purchase_date": "2079-03-01",
+          "purchase_price_per_unit": 0,
+          "total_cost": 0,
+          "sale_date": "2081-11-05",
+          "sale_price_per_unit": 1500,
+          "total_proceeds": 75000,
+          "gain": 75000,
+          "tds_deducted": 3750
+        },
+        {
+          "stock": "SBI",
+          "type": "equity",
+          "quantity": 200,
+          "purchase_date": "2080-09-10",
+          "purchase_price_per_unit": 350,
+          "total_cost": 70000,
+          "sale_date": "2081-12-15",
+          "sale_price_per_unit": 400,
+          "total_proceeds": 80000,
+          "gain": 10000,
+          "tds_deducted": 500
+        },
+        {
+          "stock": "CIT",
+          "type": "rights_shares",
+          "quantity": 100,
+          "purchase_date": "2080-06-20",
+          "purchase_price_per_unit": 200,
+          "total_cost": 20000,
+          "sale_date": "2082-01-10",
+          "sale_price_per_unit": 280,
+          "total_proceeds": 28000,
+          "gain": 8000,
+          "tds_deducted": 400
+        }
+      ],
+      "summary": {
+        "total_cost_basis": 270000,
+        "total_proceeds": 483000,
+        "total_gain": 213000,
+        "total_tds_deducted": 6650,
+        "effective_tax_rate": "5%"
+      }
+    }
+  },
+  "deductions": {
+    "cit_contribution": 48000,
+    "life_insurance_premium": 20000,
+    "total_deductions": 68000
+  },
+  "tax_computation": {
+    "salary_income": 960000,
+    "less_deductions": 68000,
+    "salary_assessable": 892000,
+    "capital_gains_tax": {
+      "total_gain": 213000,
+      "tax_rate": "5% (flat on listed shares)",
+      "tax_on_gains": 10650,
+      "tds_by_broker": 6650,
+      "balance_cg_tax": 4000,
+      "note": "Broker deducts 5% TDS on each sale. Any shortfall must be paid at filing."
+    },
+    "salary_tax": {
+      "slab_wise_tax": [
+        { "slab": "0 - 500,000", "income": 500000, "rate": "1%", "tax": 5000 },
+        { "slab": "500,001 - 700,000", "income": 200000, "rate": "10%", "tax": 20000 },
+        { "slab": "700,001 - 892,000", "income": 192000, "rate": "20%", "tax": 38400 }
+      ],
+      "total_salary_tax": 63400
+    },
+    "total_tax_liability": 74050,
+    "tds_credits": {
+      "salary_tds": 63400,
+      "capital_gains_tds": 6650,
+      "total_tds": 70050
+    },
+    "balance_payable": 4000,
+    "refund_due": 0
+  },
+  "filing": {
+    "form": "Form 50 (comprehensive return with capital gains)",
+    "deadline": "Ashwin 30, 2082",
+    "documents_needed": [
+      "Salary certificate and TDS certificate from employer",
+      "NEPSE annual transaction statement from broker",
+      "TDS certificate from broker (per transaction or consolidated)",
+      "DMAT account statement",
+      "CIT contribution statement",
+      "Life insurance premium receipt"
+    ]
+  },
+  "notes": [
+    "Listed shares on NEPSE are taxed at 5% flat rate regardless of holding period.",
+    "Broker automatically deducts 5% TDS on gains at settlement.",
+    "Bonus shares have zero cost basis -- entire sale price is the gain.",
+    "Rights shares: cost is the issue price paid, not market price at acquisition.",
+    "Net capital gains are added to total income; however, 5% CGT on listed shares is typically treated as final.",
+    "If broker TDS exactly equals 5% of total gains, no additional payment is needed.",
+    "In this example, broker TDS (NPR 6,650) is less than 5% of total gains (NPR 10,650) -- NPR 4,000 balance is payable."
+  ],
+  "metadata": {
+    "fiscal_year": "2081/82",
+    "currency": "NPR",
+    "purpose": "Test case for NEPSE capital gains tax calculation"
+  }
+}

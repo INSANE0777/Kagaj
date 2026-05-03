@@ -1,0 +1,65 @@
+{
+  "version": "1.0.0",
+  "last_updated": "2026-05-03",
+  "fiscal_year": {
+    "year_bs": "2082/83",
+    "start_bs": "2082-01-01 (Shrawan 1)",
+    "end_bs": "2082-12-30 (Ashar end)",
+    "start_ad": "2025-07-16",
+    "end_ad": "2026-07-15"
+  },
+  "vat_returns": {
+    "frequency": "monthly",
+    "due_day_of_month": 25,
+    "description": "VAT return (प्रतिवेदन) due by 25th of following Nepali month",
+    "deadlines": [
+      { "period_bs": "Shrawan 2082", "due_bs": "Bhadra 25, 2082", "due_ad_approx": "September 2025" },
+      { "period_bs": "Bhadra 2082", "due_bs": "Ashwin 25, 2082", "due_ad_approx": "October 2025" },
+      { "period_bs": "Ashwin 2082", "due_bs": "Kartik 25, 2082", "due_ad_approx": "November 2025" },
+      { "period_bs": "Kartik 2082", "due_bs": "Mangsir 25, 2082", "due_ad_approx": "December 2025" },
+      { "period_bs": "Mangsir 2082", "due_bs": "Poush 25, 2082", "due_ad_approx": "January 2026" },
+      { "period_bs": "Poush 2082", "due_bs": "Magh 25, 2082", "due_ad_approx": "February 2026" },
+      { "period_bs": "Magh 2082", "due_bs": "Falgun 25, 2082", "due_ad_approx": "March 2026" },
+      { "period_bs": "Falgun 2082", "due_bs": "Chaitra 25, 2082", "due_ad_approx": "April 2026" },
+      { "period_bs": "Chaitra 2082", "due_bs": "Baishakh 25, 2083", "due_ad_approx": "May 2026" },
+      { "period_bs": "Baishakh 2083", "due_bs": "Jestha 25, 2083", "due_ad_approx": "June 2026" },
+      { "period_bs": "Jestha 2083", "due_bs": "Ashar 25, 2083", "due_ad_approx": "July 2026" },
+      { "period_bs": "Ashar 2083", "due_bs": "Shrawan 25, 2083", "due_ad_approx": "August 2026" }
+    ]
+  },
+  "tds_returns": {
+    "frequency": "monthly",
+    "due_day_of_month": 25,
+    "description": "TDS deposit due by 25th of following month"
+  },
+  "income_tax": {
+    "annual_filing_deadline_bs": "Kartik 15, 2083 (3 months after FY end)",
+    "annual_filing_deadline_ad_approx": "November 2026",
+    "advance_tax_installments": [
+      { "number": 1, "due_bs": "Poush end 2082", "due_ad_approx": "January 2026", "percentage": 40 },
+      { "number": 2, "due_bs": "Chaitra end 2082", "due_ad_approx": "April 2026", "percentage": 30 },
+      { "number": 3, "due_bs": "Jestha end 2083", "due_ad_approx": "June 2026", "percentage": 30 }
+    ],
+    "audit_deadline_bs": "Kartik 15, 2083",
+    "audit_deadline_ad_approx": "November 2026",
+    "description": "Annual income tax return due within 3 months of FY end. Audit must be completed before filing."
+  },
+  "pan": {
+    "registration": "Within 30 days of starting business",
+    "renewal": "Annually (by Ashar end)"
+  },
+  "nepali_months": [
+    { "name": "Shrawan", "name_nepali": "श्रावण", "order": 1, "ad_start_approx": "mid-July" },
+    { "name": "Bhadra", "name_nepali": "भाद्र", "order": 2, "ad_start_approx": "mid-August" },
+    { "name": "Ashwin", "name_nepali": "आश्विन", "order": 3, "ad_start_approx": "mid-September" },
+    { "name": "Kartik", "name_nepali": "कार्तिक", "order": 4, "ad_start_approx": "mid-October" },
+    { "name": "Mangsir", "name_nepali": "मंसिर", "order": 5, "ad_start_approx": "mid-November" },
+    { "name": "Poush", "name_nepali": "पौष", "order": 6, "ad_start_approx": "mid-December" },
+    { "name": "Magh", "name_nepali": "माघ", "order": 7, "ad_start_approx": "mid-January" },
+    { "name": "Falgun", "name_nepali": "फागुन", "order": 8, "ad_start_approx": "mid-February" },
+    { "name": "Chaitra", "name_nepali": "चैत्र", "order": 9, "ad_start_approx": "mid-March" },
+    { "name": "Baishakh", "name_nepali": "वैशाख", "order": 10, "ad_start_approx": "mid-April" },
+    { "name": "Jestha", "name_nepali": "जेठ", "order": 11, "ad_start_approx": "mid-May" },
+    { "name": "Ashar", "name_nepali": "असार", "order": 12, "ad_start_approx": "mid-June" }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "name": "kagaj",
+  "version": "1.0.0",
+  "description": "AI agent skills for Nepali accounting, tax, and compliance (FY 2082/83)",
+  "private": true,
+  "scripts": {
+    "calc": "node scripts/calc.js",
+    "test:calc": "node scripts/test-calc.js",
+    "financials": "node scripts/generate-financials.js",
+    "vat-return": "node scripts/generate-vat-return.js",
+    "tds-report": "node scripts/generate-tds-report.js",
+    "closing": "node scripts/generate-financials.js && node scripts/generate-vat-return.js && node scripts/generate-tds-report.js",
+    "fill-template": "node scripts/fill-templates.js",
+    "parse-doc": "node scripts/parse-document.js",
+    "esewa": "node integrations/digital-wallet.js",
+    "khalti": "node integrations/digital-wallet.js"
+  },
+  "dependencies": {
+    "marked": "^15.0.0",
+    "pdf-parse": "^2.4.5"
+  }
+}

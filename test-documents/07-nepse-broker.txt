@@ -1,0 +1,45 @@
+NEPAL STOCK EXCHANGE
+TRANSACTION NOTE - CLIENT COPY
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Broker: ABC Securities Pvt Ltd
+Broker No: 42
+SEBON Registration: SEBON/INV/042/075
+
+Client: Hari Bahadur Thapa
+BO ID: 1234567890123456
+PAN: 334455667
+
+Date: 2082-05-15 (BS) / 2026-01-28 (AD)
+Contract No: 2082/05/00142
+
+BUY TRANSACTION:
+  Script: NABIL (Nabil Bank Limited)
+  Quantity: 200 shares
+  Rate: NPR 1,250.00 per share
+  Total Amount: NPR 250,000.00
+  Broker Commission (0.36%): NPR 900.00
+  SEBON Fee (0.015%): NPR 37.50
+  DP Charge: NPR 25.00
+  Net Amount: NPR 250,962.50
+
+Date: 2082-09-20 (BS) / 2026-06-02 (AD)
+Contract No: 2082/09/00285
+
+SELL TRANSACTION:
+  Script: NABIL (Nabil Bank Limited)
+  Quantity: 200 shares
+  Rate: NPR 1,580.00 per share
+  Total Amount: NPR 316,000.00
+  Broker Commission (0.36%): NPR 1,137.60
+  SEBON Fee (0.015%): NPR 47.40
+  DP Charge: NPR 25.00
+  Capital Gains Tax (5%): NPR 3,251.25
+  Net Amount: NPR 311,538.75
+
+GAIN SUMMARY:
+  Buy Cost: NPR 250,962.50
+  Sell Proceeds: NPR 311,538.75
+  Gross Gain: NPR 60,576.25
+  CGT Paid: NPR 3,251.25
+  Net Gain: NPR 57,325.00

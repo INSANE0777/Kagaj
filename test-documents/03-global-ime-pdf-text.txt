@@ -1,0 +1,41 @@
+GLOBAL IME BANK LIMITED
+Account Statement
+Account Number: 9876543210987
+Account Holder: SAGARMATHA TRADING PVT LTD
+Statement Period: 2025-07-16 to 2025-10-15
+
+Transaction Date  Value Date  Description                           Debit        Credit       Balance
+2025-07-16        2025-07-16  Opening Balance                                     3500000.00   3500000.00
+2025-07-18        2025-07-18  NEFT FROM EVEREST IMPORTS                           850000.00    4350000.00
+2025-07-20        2025-07-20  Salary Transfer via ConnectIPS    520000.00                   3830000.00
+2025-07-20        2025-07-20  SSF Contribution Transfer         161000.00                   3669000.00
+2025-07-22        2025-07-22  VAT Payment IRD Challan           285000.00                   3384000.00
+2025-07-25        2025-07-25  Rent Payment Chq 5001              95000.00                   3289000.00
+2025-08-01        2025-08-01  NEA Electricity                    18500.00                   3270500.00
+2025-08-03        2025-08-03  NTC Telephone Bill                  4200.00                   3266300.00
+2025-08-05        2025-08-05  Insurance Premium National Life    52000.00                   3214300.00
+2025-08-08        2025-08-08  NEFT FROM MAKALU SUPPLIES                            1200000.00   4414300.00
+2025-08-10        2025-08-10  Construction Payment New Godown   350000.00                   4064300.00
+2025-08-12        2025-08-12  FD Interest Credit                                  25000.00     4089300.00
+2025-08-15        2025-08-15  Vehicle Fuel                       15000.00                   4074300.00
+2025-08-20        2025-08-20  Salary Transfer via ConnectIPS    520000.00                   3554300.00
+2025-08-20        2025-08-20  SSF Contribution Transfer         161000.00                   3393300.00
+2025-08-22        2025-08-22  VAT Payment IRD Challan           320000.00                   3073300.00
+2025-08-25        2025-08-25  Rent Payment Chq 5002              95000.00                   2978300.00
+2025-09-01        2025-09-01  NEA Electricity                    19200.00                   2959100.00
+2025-09-05        2025-09-05  NEFT FROM EVEREST IMPORTS                           750000.00    3709100.00
+2025-09-10        2025-09-10  Professional Fee Auditor          200000.00                   3509100.00
+2025-09-15        2025-09-15  Advance Tax Installment           400000.00                   3109100.00
+2025-09-20        2025-09-20  Salary Transfer via ConnectIPS    520000.00                   2589100.00
+2025-09-20        2025-09-20  SSF Contribution Transfer         161000.00                   2428100.00
+2025-09-22        2025-09-22  VAT Payment IRD Challan           295000.00                   2133100.00
+2025-09-25        2025-09-25  Rent Payment Chq 5003              95000.00                   2038100.00
+2025-10-01        2025-10-01  NEA Electricity                    20100.00                   2018000.00
+2025-10-05        2025-10-05  NEFT FROM MAKALU SUPPLIES                            980000.00    2998000.00
+2025-10-10        2025-10-10  Dividend Credit Nabil Bank                           18000.00     3016000.00
+2025-10-15        2025-10-15  Insurance Premium Vehicle          28000.00                   2988000.00
+
+Statement Summary
+Total Debit:  4,583,800.00
+Total Credit: 4,583,000.00
+Closing Balance: 2,988,000.00

@@ -1,0 +1,34 @@
+HIMALAYAN OFFICE SUPPLIES
+VAT Invoice
+━━━━━━━━━━━━━━━━━━━━━━━━
+
+Invoice No: HOS-2082-05-0312
+Date: 2082-05-08 (BS) / 2026-01-21 (AD)
+
+Seller:
+  Name: Himalayan Office Supplies
+  PAN: 445566778
+  Address: Bhotahiti, Kathmandu
+  VAT Registration: Yes
+
+Buyer:
+  Name: Digital Nepal Pvt Ltd
+  PAN: 556677889
+  Address: Thapathali, Kathmandu
+
+Items:
+  1. A4 Paper (5 reams)         Qty: 10    Rate:  450.00    Amount:  4,500.00
+  2. Printer Toner HP 26A       Qty:  3    Rate: 3,500.00   Amount: 10,500.00
+  3. File Folders (Box of 50)   Qty:  2    Rate:  800.00    Amount:  1,600.00
+  4. Whiteboard Markers (10pk)  Qty:  5    Rate:  250.00    Amount:  1,250.00
+  5. Stapler Heavy Duty         Qty:  2    Rate:  600.00    Amount:  1,200.00
+
+  Subtotal (excl VAT):                              NPR 19,050.00
+  VAT @ 13%:                                        NPR  2,476.50
+  TOTAL:                                            NPR 21,526.50
+
+Payment Terms: Net 30 days
+Payment Mode: Cheque
+
+Note: This is a VAT invoice. Input VAT of NPR 2,476.50
+is eligible for credit against output VAT.

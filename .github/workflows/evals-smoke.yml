@@ -1,0 +1,42 @@
+name: Evals Smoke
+
+on:
+  pull_request:
+    branches: [main]
+
+jobs:
+  evals:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - uses: astral-sh/setup-uv@v4
+
+      - name: Install Claude CLI
+        run: npm install -g @anthropic-ai/claude-cli
+
+      - name: Restore eval cache
+        uses: actions/cache@v4
+        with:
+          path: evals-workspace/cache
+          key: evals-${{ github.event.pull_request.base.sha }}-${{ hashFiles('**/SKILL.md') }}
+
+      - name: Run evals (changed skills only)
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+        run: uv run --project evals python evals/run_evals.py --changed-only --reuse-cache
+
+      - name: Upload results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: eval-results
+          path: evals-workspace/iteration-*/

@@ -1,0 +1,34 @@
+INLAND REVENUE DEPARTMENT
+GOVERNMENT OF NEPAL
+━━━━━━━━━━━━━━━━━━━━━━━━
+
+VAT PAYMENT CHALLAN
+(मूल्य अभिवृद्धि कर भुक्तानी चलानी)
+
+Challan No: VAT-2082-03-001456
+Date: 2082-03-25 (BS) / 2025-10-11 (AD)
+
+Taxpayer Details:
+  Name: SAGARMATHA TRADING PVT LTD
+  PAN: 112233445
+  Address: New Baneshwor, Kathmandu
+  IRD Office: Medium Taxpayer Office
+
+Payment Details:
+  Tax Type: Value Added Tax (VAT)
+  Period: Ashwin 2082 (Month 3 of FY 2082/83)
+  Fiscal Year: 2082/83
+
+  Output VAT:    NPR 345,000.00
+  Input VAT:     NPR  85,000.00
+  Net Payable:   NPR 260,000.00
+
+  Amount Paid:   NPR 260,000.00
+  Payment Mode:  Online Banking (ConnectIPS)
+  Bank:          Global IME Bank
+  Reference:     CIPS-20251011-001456
+
+Status: PAID ✓
+
+This is a computer-generated challan.
+Verify at: ird.gov.np

@@ -1,0 +1,99 @@
+{
+  "scenario": "Individual with salary, rental, and investment income",
+  "description": "A married individual with a salaried job, rental property, bank interest, and dividend income. Demonstrates multi-source income aggregation and TDS reconciliation.",
+  "taxpayer": {
+    "name": "Bijay Maharjan",
+    "pan": "334455667",
+    "status": "married",
+    "residential_status": "resident"
+  },
+  "income": {
+    "employment": {
+      "employer": "National Trading Ltd.",
+      "annual_gross_salary": 1500000
+    },
+    "rental": {
+      "property_location": "Baneshwor, Kathmandu",
+      "monthly_rent": 40000,
+      "annual_rent": 480000,
+      "property_tax_paid": 18000,
+      "maintenance_expenses": 24000,
+      "net_rental_income": 438000
+    },
+    "investment": {
+      "bank_interest": 75000,
+      "fixed_deposit_interest": 50000,
+      "total_interest": 125000,
+      "dividends": 30000,
+      "dividend_source": "Nabil Bank Ltd."
+    }
+  },
+  "deductions": {
+    "cit_contribution": 100000,
+    "life_insurance_premium": 25000,
+    "medical_insurance_premium": 15000,
+    "donations": 20000,
+    "total_deductions": 160000
+  },
+  "tax_computation": {
+    "income_from_employment": 1500000,
+    "income_from_rental": 438000,
+    "income_from_investment": {
+      "interest": 125000,
+      "dividends": 30000,
+      "total": 155000,
+      "note": "Dividends taxed at 5% final rate (TDS); interest added to slab income"
+    },
+    "total_gross_income": 2093000,
+    "less_deductions": 160000,
+    "assessable_income": 1933000,
+    "slab_wise_tax": [
+      { "slab": "0 - 600,000", "income": 600000, "rate": "1%", "tax": 6000 },
+      { "slab": "600,001 - 800,000", "income": 200000, "rate": "10%", "tax": 20000 },
+      { "slab": "800,001 - 1,100,000", "income": 300000, "rate": "20%", "tax": 60000 },
+      { "slab": "1,100,001 - 1,933,000", "income": 833000, "rate": "30%", "tax": 249900 }
+    ],
+    "total_tax_on_slab_income": 335900,
+    "tax_on_dividends": 1500,
+    "total_tax_liability": 337400,
+    "tds_credits": {
+      "salary_tds": 280000,
+      "interest_tds": 18750,
+      "rent_tds": 48000,
+      "dividend_tds": 1500,
+      "total_tds": 352250
+    },
+    "balance_payable": 0,
+    "refund_due": 14850,
+    "note": "TDS exceeds liability; refund of NPR 14,850 can be claimed"
+  },
+  "filing": {
+    "form": "Form 50 (comprehensive return)",
+    "deadline": "Ashwin 30, 2082",
+    "documents_needed": [
+      "Salary certificate and TDS certificate from employer",
+      "Rental agreement (Kiraya Samjhauta)",
+      "Property tax receipt (Malpot Rasid)",
+      "Bank interest certificates from all banks",
+      "Dividend statement from Nabil Bank",
+      "CIT contribution statement",
+      "Life insurance premium receipt",
+      "Medical insurance premium receipt",
+      "Donation receipts",
+      "PAN card copy",
+      "Marriage certificate"
+    ]
+  },
+  "notes": [
+    "Married status provides higher tax-free threshold (NPR 600,000 vs NPR 500,000).",
+    "Dividend TDS at 5% is a final tax; the NPR 1,500 is not added to slab calculation in practice -- shown here for illustration.",
+    "Interest TDS at 15% is a credit against slab-rate tax on interest income.",
+    "Refund claim should be made during filing with bank account details.",
+    "Rental TDS (10%) is deducted monthly by the tenant."
+  ],
+  "metadata": {
+    "fiscal_year": "2081/82",
+    "currency": "NPR",
+    "purpose": "Test case for multi-source income aggregation"
+  }
+}

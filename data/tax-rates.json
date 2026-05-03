@@ -1,0 +1,625 @@
+{
+  "version": "3.0.0",
+  "last_updated": "2026-05-03",
+  "fiscal_year": "2082/83",
+  "source": "Income Tax Act 2058, VAT Act 2052, Finance Act 2082, PKF Tax Rates FY 2082-83, Baker Tilly Tax Fact 2025/26",
+  "vat": {
+    "standard_rate": 13,
+    "threshold_goods_npr": 5000000,
+    "threshold_services_npr": 2000000,
+    "threshold_description": "NPR 50 lakh (goods) / NPR 20 lakh (services) annual turnover",
+    "zero_rated": {
+      "description": "0% VAT — ITC IS allowed (exports, Schedule 2 supplies)",
+      "supplies": ["Exports", "Supplies listed in Schedule 2 of VAT Act"],
+      "itc_allowed": true
+    },
+    "exempt": {
+      "description": "No VAT — ITC NOT allowed on exempt supplies",
+      "supplies": ["Agriculture (unprocessed)", "Education (government approved)", "Health services", "Public transportation", "Financial services (interest income)"],
+      "itc_allowed": false
+    },
+    "itc_restrictions": {
+      "description": "Input tax credit NOT allowed on these purchases",
+      "items": ["Passenger vehicles", "Food and beverages (except for hospitality businesses)", "Entertainment expenses", "Construction of residential buildings", "Goods for personal use"]
+    },
+    "reverse_charge": {
+      "description": "Buyer must self-assess and pay VAT when buying from non-VAT-registered supplier (common for foreign service providers)",
+      "legal_reference": "VAT Act 2052"
+    },
+    "partial_exemption": {
+      "description": "If supplier makes both taxable and exempt supplies, ITC must be proportionally apportioned to taxable supplies only"
+    },
+    "digital_services_vat": {
+      "description": "Non-resident digital service providers must issue VAT invoice. VAT applies. DST is separate.",
+      "finance_act_2082": "VAT on digital payments abolished. DST 2% for B2C only, exempt if turnover < Rs 30L"
+    },
+    "return_frequency": "monthly",
+    "return_due_day": 25,
+    "legal_reference": "VAT Act 2052, Section 10"
+  },
+  "tds": {
+    "salary": {
+      "note": "TDS on salary = apply progressive slabs to estimated annual income, divide by 12 for monthly deduction",
+      "slabs_individual": [
+        { "min": 0, "max": 500000, "rate": 1 },
+        { "min": 500001, "max": 700000, "rate": 10 },
+        { "min": 700001, "max": 1000000, "rate": 20 },
+        { "min": 1000001, "max": 2000000, "rate": 30 },
+        { "min": 2000001, "max": 5000000, "rate": 36 },
+        { "min": 5000001, "max": null, "rate": 39 }
+      ],
+      "slabs_couple": [
+        { "min": 0, "max": 600000, "rate": 1 },
+        { "min": 600001, "max": 800000, "rate": 10 },
+        { "min": 800001, "max": 1100000, "rate": 20 },
+        { "min": 1100001, "max": 2000000, "rate": 30 },
+        { "min": 2000001, "max": 5000000, "rate": 36 },
+        { "min": 5000001, "max": null, "rate": 39 }
+      ],
+      "exempt_from_1pct": ["sole proprietors", "pension income", "SSF/pension fund contributors"],
+      "note_on_1pct": "The 1% on the first slab is 'Social Security Tax' deposited into separate revenue account 11211",
+      "note_on_surcharge": "36% = 30% base + 20% surcharge. 39% = 30% base + 30% surcharge (per Finance Act)",
+      "legal_reference": "Income Tax Act 2058, Section 87"
+    },
+    "rent": {
+      "rate": 10,
+      "legal_reference": "Income Tax Act 2058, Section 88"
+    },
+    "consultancy_fees": {
+      "rate_with_vat_invoice": 1.5,
+      "rate_without_vat_invoice": 15,
+      "note": "1.5% if supplier provides VAT invoice, 15% if no VAT invoice. This is the most commonly misapplied TDS rate in Nepal.",
+      "legal_reference": "Income Tax Act 2058, Section 88"
+    },
+    "commission_incentives": {
+      "rate": 15,
+      "legal_reference": "Income Tax Act 2058, Section 88"
+    },
+    "contracts": {
+      "rate_construction": 1.5,
+      "rate_supplies": 1.5,
+      "rate_non_resident": 5,
+      "note": "All contract payments above Rs 50,000: 1.5%. Construction contracts were previously 3% — now 1.5%.",
+      "legal_reference": "Income Tax Act 2058, Section 89"
+    },
+    "dividends": {
+      "rate": 5,
+      "legal_reference": "Income Tax Act 2058, Section 53"
+    },
+    "interest": {
+      "rate_entity": 15,
+      "rate_natural_person_bank": 6,
+      "note": "6% is final withholding for natural persons (not in business) on interest from resident banks/FIs. 15% for entities.",
+      "legal_reference": "Income Tax Act 2058, Section 88"
+    },
+    "insurance_commission": {
+      "rate": 15,
+      "legal_reference": "Income Tax Act 2058, Section 88"
+    },
+    "windfall_gains": {
+      "rate": 25,
+      "type": "final",
+      "legal_reference": "Income Tax Act 2058, Section 88Ka"
+    },
+    "mutual_fund": {
+      "rate_natural_person": 5,
+      "rate_entity": 15,
+      "legal_reference": "Income Tax Act 2058, Section 88"
+    },
+    "freight_transport": {
+      "rate_non_vat": 2.5,
+      "rate_vat_invoice": 1.5,
+      "legal_reference": "Income Tax Act 2058, Section 88"
+    },
+    "vehicle_hire": {
+      "rate_vat_registered": 1.5,
+      "legal_reference": "Income Tax Act 2058, Section 88"
+    },
+    "satellite_telecom_equipment": {
+      "rate": 10,
+      "legal_reference": "Income Tax Act 2058, Section 88"
+    },
+    "aircraft_lease": {
+      "rate": 10,
+      "legal_reference": "Income Tax Act 2058, Section 88"
+    },
+    "retirement_benefits_approved_fund": {
+      "rate": 5,
+      "type": "final",
+      "legal_reference": "Income Tax Act 2058, Section 88"
+    },
+    "ecommerce_platform": {
+      "rate": 1,
+      "legal_reference": "Income Tax Act 2058, Section 88"
+    },
+    "foreign_currency_software_services": {
+      "rate": 5,
+      "type": "final",
+      "collected_by": "bank at point of receipt",
+      "note": "For individuals receiving foreign currency for software/electronic/consultancy services abroad",
+      "legal_reference": "Income Tax Act 2058, Section 88"
+    }
+  },
+  "income_tax": {
+    "individuals": {
+      "individual": [
+        { "min": 0, "max": 500000, "rate": 1 },
+        { "min": 500001, "max": 700000, "rate": 10 },
+        { "min": 700001, "max": 1000000, "rate": 20 },
+        { "min": 1000001, "max": 2000000, "rate": 30 },
+        { "min": 2000001, "max": 5000000, "rate": 36 },
+        { "min": 5000001, "max": null, "rate": 39 }
+      ],
+      "couple": [
+        { "min": 0, "max": 600000, "rate": 1 },
+        { "min": 600001, "max": 800000, "rate": 10 },
+        { "min": 800001, "max": 1100000, "rate": 20 },
+        { "min": 1100001, "max": 2000000, "rate": 30 },
+        { "min": 2000001, "max": 5000000, "rate": 36 },
+        { "min": 5000001, "max": null, "rate": 39 }
+      ],
+      "non_resident": {
+        "rate": 25,
+        "note": "Flat 25% on Nepal-source income for non-resident individuals"
+      },
+      "notes": {
+        "categories": "Nepal has only two: 'individual' (unmarried) and 'couple' (joint filing by husband and wife). No separate 'married' category.",
+        "surcharge": "36% = 30% + 20% surcharge on that bracket. 39% = 30% + 30% surcharge. Introduced by Finance Act.",
+        "1pct_social_security": "1% on first slab is Social Security Tax (revenue account 11211). Exempt: sole proprietors, pension income, SSF/pension fund contributors."
+      },
+      "legal_reference": "Income Tax Act 2058, Section 7"
+    },
+    "companies": {
+      "general": 25,
+      "special_industry_manufacturing": 20,
+      "banks_and_financial_institutions": 30,
+      "general_insurance": 30,
+      "petroleum_business": 30,
+      "tobacco_alcohol": 30,
+      "money_transfer_securities_merchant_banking": 30,
+      "telecommunications_internet": 30,
+      "hydropower": 25,
+      "special_economic_zone": 20,
+      "export_income": 20,
+      "infrastructure_roads_bridges_rail": 12.5,
+      "ropeway_cable_car_trolley": 15,
+      "it_hotel_resort_concession": "20% concession on applicable rate (new Finance Act 2082)",
+      "cooperatives": {
+        "general_rural": 5,
+        "general_municipality": 10,
+        "saving_credit_rural": 10,
+        "saving_credit_municipality": 15,
+        "saving_credit_submetro": 15,
+        "saving_credit_metro": 20,
+        "agri_forestry_rural": 0,
+        "agri_forestry_note": "Agriculture and forest-based cooperatives in rural municipalities: fully exempt"
+      },
+      "agricultural_business": {
+        "rebate_pct": 50,
+        "note": "Other agricultural businesses: 50% rebate on applicable rate"
+      },
+      "legal_reference": "Income Tax Act 2058, Section 52"
+    },
+    "non_resident_company": {
+      "air_water_transport_external": 5,
+      "air_water_transport_internal": 2,
+      "profit_repatriation": 5,
+      "note": "Non-resident companies taxed on Nepal-source income at applicable rates. WHT on repatriation of profits."
+    }
+  },
+  "capital_gains": {
+    "listed_shares": {
+      "held_over_365_days": {
+        "natural_person": 5,
+        "entity": 10
+      },
+      "held_under_365_days": {
+        "natural_person": 7.5,
+        "entity": 10
+      },
+      "non_resident": 25,
+      "description": "NEPSE-listed shares: natural person 5%/7.5%, entity 10% always",
+      "legal_reference": "Income Tax Act 2058, Section 54"
+    },
+    "unlisted_shares": {
+      "natural_person": 10,
+      "entity": 15,
+      "non_resident": 25,
+      "note": "NO holding period distinction for unlisted shares. Flat 10% (natural person) / 15% (entity). Previously thought to have holding period tiers — this was WRONG.",
+      "legal_reference": "Income Tax Act 2058, Section 54"
+    },
+    "real_property": {
+      "held_over_5_years": {
+        "natural_person": 5,
+        "entity": 1.5
+      },
+      "held_under_5_years": {
+        "natural_person": 7.5,
+        "entity": 1.5
+      },
+      "description": "Natural person: 5%/7.5% by holding period. Entity: flat 1.5%.",
+      "legal_reference": "Income Tax Act 2058, Section 54"
+    },
+    "exemptions": {
+      "property_threshold": 1000000,
+      "property_threshold_note": "Properties sold for less than Rs 10,00,000 are NOT classified as NBCA — no capital gains tax applies",
+      "individual_exemption": 500000,
+      "couple_exemption": 600000,
+      "note": "First Rs 500,000 (individual) / Rs 600,000 (couple) of gains exempt",
+      "long_term_exemption": {
+        "threshold": 1000000,
+        "holding_period_years": 10,
+        "note": "Gains up to Rs 10 lakh from non-business chargeable assets held 10+ years: EXEMPT"
+      }
+    },
+    "non_business_chargeable_assets": {
+      "general_rate_natural_person": 10,
+      "general_rate_entity": 15,
+      "legal_reference": "Income Tax Act 2058, Section 54"
+    }
+  },
+  "depreciation": {
+    "tax_rates": {
+      "building_permanent": { "rate": 5, "description": "Permanent building (concrete)" },
+      "building_temporary": { "rate": 10, "description": "Temporary building (wooden/tin)" },
+      "furniture_fittings": { "rate": 10, "description": "Furniture and fittings" },
+      "plant_machinery": { "rate": 10, "description": "Plant and machinery" },
+      "vehicles": { "rate": 15, "description": "Motor vehicles" },
+      "office_equipment": { "rate": 10, "description": "Office equipment" },
+      "computer_it": { "rate": 33.33, "description": "Computer and IT equipment" },
+      "goodwill": { "rate": 20, "description": "Goodwill" },
+      "other_intangibles": { "rate": 20, "description": "Other intangible assets" }
+    },
+    "method": "reducing_balance",
+    "method_description": "Written Down Value (WDV) applied to pools of assets. No straight-line option under tax law.",
+    "additional_depreciation": {
+      "rate_multiplier": 1.3333,
+      "description": "Additional 1/3 of normal rate for special industries, hydropower, infrastructure (BOOT/BOT), export-oriented, and manufacturing companies",
+      "legal_reference": "Income Tax Act 2058, Schedule 2"
+    },
+    "legal_reference": "Income Tax Act 2058, Schedule 2"
+  },
+  "social_security": {
+    "ssf": {
+      "employee_rate": 11,
+      "employer_rate": 20,
+      "total_rate": 31,
+      "note": "Mandatory for all private-sector employers, public enterprises, NGOs, INGOs since 2018",
+      "breakdown": {
+        "gratuity_retirement": 28.33,
+        "pension": "included (cannot withdraw as lump sum until age 60 if enrolled after July 2021)",
+        "medical_accident_insurance": "included"
+      },
+      "tax_deduction": "Contributions qualify for retirement fund deduction (max Rs 500,000 or 1/3 of taxable income)",
+      "exempt_from_1pct": true,
+      "exempt_entities": ["Nepal Army", "Nepal Police", "Armed Police Force", "government civil servants"],
+      "source": "ssf.gov.np",
+      "legal_reference": "Contribution-Based Social Security Act, 2074"
+    },
+    "epf": {
+      "employee_rate": 10,
+      "employer_rate": 10,
+      "total_rate": 20,
+      "interest_rate": 4.25,
+      "note": "Employee Provident Fund (Karmachari Sanchaya Kosh). Older system, many companies shifting to SSF.",
+      "source": "epf.org.np",
+      "legal_reference": "Employee Provident Fund Act"
+    },
+    "retirement_fund_deduction": {
+      "max_deduction": 500000,
+      "max_percentage_of_income": 33.33,
+      "note": "Lower of: 1/3 of taxable income, Rs 500,000, or actual contribution. Applies to EPF + CIT + SSF combined.",
+      "legal_reference": "Income Tax Act 2058"
+    }
+  },
+  "dtaa_treaties": {
+    "countries": ["India", "China", "Austria", "Bangladesh", "South Korea", "Mauritius", "Norway", "Pakistan", "Qatar", "Sri Lanka", "Thailand"],
+    "negotiating": ["United Kingdom", "Japan"],
+    "no_treaty": ["United States"],
+    "unilateral_credit": "Section 71 of ITA allows unilateral foreign tax credit for taxes paid abroad",
+    "empowerment": "Section 73 of ITA empowers government to conclude DTAAs",
+    "legal_reference": "Income Tax Act 2058, Sections 71 and 73"
+  },
+  "transfer_pricing": {
+    "threshold_turnover": 100000000,
+    "threshold_note": "TP documentation not mandatory for taxpayers with annual turnover < Rs 10 crore",
+    "methods": ["Comparable Uncontrolled Price", "Resale Price", "Cost Plus", "Transactional Net Margin", "Profit Split"],
+    "applicability": "Cross-border controlled transactions",
+    "certification": "Only auditors registered with ICAN can certify TP documents",
+    "legal_reference": "Income Tax Act 2058, Section 33",
+    "directive": "Transfer Pricing Directives, 2081 (2024-25)"
+  },
+  "property_tax": {
+    "authority": "Local government under LGOA 2017",
+    "tiers_kathmandu": [
+      { "value_up_to": 5000000, "land_rate_pct_max": 0.20, "building_rate_pct_max": 0.10 },
+      { "value_up_to": 10000000, "land_rate_pct_max": 0.40, "building_rate_pct_max": 0.20 },
+      { "value_up_to": 30000000, "land_rate_pct_max": 0.60, "building_rate_pct_max": 0.30 },
+      { "value_up_to": 50000000, "land_rate_pct_max": 0.80, "building_rate_pct_max": 0.40 },
+      { "value_up_to": null, "land_rate_pct_max": 1.00, "building_rate_pct_max": 0.50 }
+    ],
+    "aggregate_cap_pct": 10,
+    "note": "Rates vary by municipality. Above is Kathmandu Metropolis example.",
+    "legal_reference": "Local Government Operation Act, 2017"
+  },
+  "stamp_duty": {
+    "buyer_pays": true,
+    "rates": {
+      "metropolitan_city": 5,
+      "sub_metropolitan_city": 4.5,
+      "municipality": 4,
+      "rural_municipality": 2,
+      "apartment": 1,
+      "apartment_5plus_storey": 0.5,
+      "group_housing": 2
+    },
+    "women_concession_pct": 25,
+    "women_concession_rural_pct": 30,
+    "note": "Women get 25% (30% rural) concession on registration fees",
+    "authority": "Land Revenue Office",
+    "legal_reference": "Stamp Act, 2019 (1962)"
+  },
+  "presumptive_taxation": {
+    "tier1_turnover_up_to": 3000000,
+    "tier1_fixed_tax": {
+      "metropolitan_submetropolitan": 7500,
+      "urban_municipality": 4000,
+      "rural_municipality": 2500
+    },
+    "tier2_turnover_range": "3000000-10000000",
+    "tier2_rate": 2,
+    "tier2_conditions": "Resident natural persons, taxable business income < Rs 1M, not consultancy/specialized services",
+    "tier3_note": "Turnover > Rs 10M or income > Rs 1M: normal progressive/corporate rates",
+    "legal_reference": "Income Tax Act 2058, Finance Bill 2082"
+  },
+  "minimum_tax": {
+    "rate": 1,
+    "note": "Finance Bill 2082 removed the provision requiring minimum tax despite having no taxable transactions. Still applies when there IS turnover but a loss."
+  },
+  "tax_credits_and_rebates": {
+    "female_employment_rebate": {
+      "rate_pct": 10,
+      "conditions": "Women with only employment income",
+      "legal_reference": "Income Tax Act 2058"
+    },
+    "medical_tax_credit": {
+      "max": 1500,
+      "note": "Lower of Rs 1,500, 15% of medical expenses, or actual tax liability"
+    },
+    "remote_area_allowance": {
+      "range": [10000, 50000],
+      "categories": "A through E, depending on area remoteness"
+    },
+    "pension_income_deduction": {
+      "description": "25% of first tax band or actual pension, whichever is lower",
+      "first_band_individual": 500000,
+      "first_band_couple": 600000
+    },
+    "incapacitated_person_deduction": {
+      "description": "50% of first tax band or actual income, whichever is lower"
+    },
+    "insurance_deductions": {
+      "life_insurance_max": 40000,
+      "medical_insurance_max": 20000,
+      "building_insurance_max": 5000,
+      "note": "Lower of actual premium or maximum. VERIFIED: life insurance is Rs 40,000 (not Rs 25,000).",
+      "legal_reference": "Income Tax Act 2058"
+    },
+    "donation_deduction": {
+      "max_absolute": 100000,
+      "max_percentage": 5,
+      "percentage_base": "adjusted taxable income",
+      "note": "Lower of Rs 1,00,000 or 5% of adjusted taxable income. Donations to tax-exempt organizations only.",
+      "legal_reference": "Income Tax Act 2058"
+    },
+    "interest_exemption": {
+      "max": 25000,
+      "sources": "Micro Finance institutions, Rural Development Banks, Postal Savings, cooperatives in rural areas",
+      "note": "Interest income up to Rs 25,000 from these sources: EXEMPT from tax"
+    }
+  },
+  "sector_incentives": {
+    "it_service_exports": {
+      "exemption_pct": 75,
+      "note": "75% tax exemption on export income for IT services; 5% final tax for individuals"
+    },
+    "green_hydrogen": {
+      "exemption_years": 5,
+      "note": "Full exemption for first 5 years"
+    },
+    "ev_charging_manufacturing": {
+      "exemption_years": 5,
+      "note": "Full exemption for first 5 years"
+    },
+    "startups": {
+      "turnover_limit": 100000000,
+      "exemption_years": 5,
+      "note": "Income tax exempt for 5 years, turnover up to Rs 10 crore"
+    },
+    "tourism_large": {
+      "investment_threshold": 1000000000,
+      "min_employees": 500,
+      "holiday_years": 5
+    },
+    "karnali_province": {
+      "min_employees": 100,
+      "holiday_years": 15
+    },
+    "special_industry_employment_rebate": {
+      "100_employees_pct": 10,
+      "300_employees_pct": 15,
+      "500_employees_pct": 20,
+      "1000_plus_employees_pct": 30
+    },
+    "women_disabled_workforce": {
+      "threshold_pct": 33,
+      "additional_rebate_pct": 10
+    }
+  },
+  "additional_levies": {
+    "digital_service_tax": {
+      "rate_pct": 2,
+      "applicability": "Non-resident digital service providers",
+      "exemption": "Annual transactions < Rs 3 million",
+      "legal_reference": "Finance Act 2082"
+    },
+    "luxury_tax": {
+      "rate_pct": 2,
+      "applicability": "5-star hotel services, imported liquor"
+    },
+    "infrastructure_development_tax": {
+      "rate_per_liter": 10,
+      "applicability": "Petrol and diesel at customs"
+    },
+    "road_maintenance_tax": {
+      "petrol_per_liter": 4,
+      "diesel_per_liter": 2
+    },
+    "pollution_control_tax": {
+      "rate_per_liter": 1.5,
+      "applicability": "Petrol and diesel"
+    },
+    "telephone_ownership_tax": {
+      "fixed": 500,
+      "rate_pct": 2,
+      "applicability": "New phone registration, SIM, recharge"
+    }
+  },
+  "excise_duty": {
+    "governing_act": "Excise Act, 2058",
+    "major_categories": ["Alcohol", "Tobacco products", "Cement", "Ice cream", "Energy drinks", "Soft drinks", "Vaping products"],
+    "vaping_rate_pct": 40,
+    "ice_cream_rate_pct": 30,
+    "note": "Rates are item-specific and updated annually by Finance Act. FY 2082/83 expanded health risk tax on tobacco/alcohol."
+  },
+  "non_resident_taxation": {
+    "individual_rate_pct": 25,
+    "note": "Flat 25% on Nepal-source income for non-resident individuals",
+    "digital_services_tax_pct": 2,
+    "digital_services_threshold": 3000000,
+    "digital_services_b2b_exempt": true,
+    "digital_pe_removed": true,
+    "digital_pe_note": "Finance Act 2082 removed PE requirement for digital service providers. Only DST + VAT now. No profit tax.",
+    "profit_repatriation_wht_pct": 5,
+    "shipping_air_transport_through_nepal_pct": 2,
+    "shipping_air_transport_from_nepal_pct": 5,
+    "residency_rule_days": 183,
+    "residency_rule_note": "183 days in any 365-day period (Section 2, ITA 2058). NOT 182.",
+    "legal_reference": "Income Tax Act 2058"
+  },
+  "remittance_tax": {
+    "rate": 5,
+    "description": "Tax on outward remittances",
+    "legal_reference": "Foreign Investment and Technology Transfer Act 2075"
+  },
+  "ngo_ingo": {
+    "registration": "District Administration Office + SWC affiliation",
+    "pan_required": true,
+    "admin_cost_cap_pct": 20,
+    "min_annual_investment_usd_ingo": 200000,
+    "ssf_applicable": true,
+    "income_tax_on_business_income": true
+  },
+  "loss_carry_forward": {
+    "business_losses": "indefinite",
+    "business_loss_note": "Can be carried forward indefinitely until offset against future business income",
+    "investment_losses": "offset against investment income only",
+    "legal_reference": "Income Tax Act 2058"
+  },
+  "filing_requirements": {
+    "mandatory_filing_threshold": 4000000,
+    "mandatory_filing_note": "Individuals with taxable income > Rs 40,00,000 MUST file a return (Section 96)",
+    "salaried_exception": "Salaried employees with only employment income and TDS deducted by single employer may not need to file (unless above threshold)",
+    "advance_tax_minimum": 7500,
+    "advance_tax_minimum_note": "Advance tax not required if total tax payable < Rs 7,500",
+    "legal_reference": "Income Tax Act 2058, Section 96"
+  },
+  "assessment_and_penalties": {
+    "assessment_period_years": 4,
+    "reassessment_period_years": 5,
+    "reassessment_conditions": "If tax evasion found",
+    "penalties": {
+      "failure_to_file": "Rs 1,200/year or 0.1% of assessable income, whichever is higher",
+      "failure_to_file_estimate": "Rs 5,000 or 0.01% of assessable income, whichever is higher",
+      "late_payment": "15% per annum interest on outstanding amount",
+      "arrears_late": "Additional 5% per annum on arrears",
+      "false_statement_knowing": "100% of tax short-paid",
+      "false_statement_unknowing": "50% of tax short-paid",
+      "failure_to_maintain_docs": "Rs 1,000 or 0.1% of inclusions, whichever is higher",
+      "manipulable_ebilling": "Rs 5,00,000",
+      "business_income_personal_account": "Rs 5,000 or 2.5% of amount per instance, whichever is higher",
+      "aiding_tax_offense": "100% of underpayment of tax",
+      "using_manipulable_software": "Rs 5,00,000"
+    },
+    "legal_reference": "Income Tax Act 2058, Sections 96-105"
+  },
+  "deductions_business": {
+    "general_expenses": "Actual expenditure incurred to earn income (fully deductible)",
+    "interest_on_business_debt": "Full deduction allowed",
+    "repairs_maintenance": "Subject to prescribed limits",
+    "pollution_control": "Up to 50% of taxable income",
+    "research_development": "Up to 50% of taxable income",
+    "depreciation": "As per Schedule 2 WDV rates",
+    "disallowed_expenses": {
+      "entertainment": "50% disallowed",
+      "penalties_fines": "Fully disallowed",
+      "personal_expenses": "Fully disallowed",
+      "related_party_above_arm_length": "Excess disallowed"
+    }
+  },
+  "labor_act_2074": {
+    "home_leave": {
+      "accrual": "1 day per 20 days worked",
+      "accumulation_cap_days": 90,
+      "encashment": "Excess above 90 days MUST be encashed at end of fiscal year at basic salary rate"
+    },
+    "sick_leave": {
+      "days_per_year": 15,
+      "accumulation_cap_days": 45,
+      "encashment": "Excess above 45 days at basic salary"
+    },
+    "maternity_leave": {
+      "total_weeks": 14,
+      "employer_paid_days": 60,
+      "ssf_paid_days": 38,
+      "note": "First 60 days fully paid by employer. Remaining 38 days paid by SSF."
+    },
+    "paternity_leave_days": 15,
+    "festival_bonus": {
+      "description": "Dashain bonus = 1 month basic salary (mandatory)",
+      "note": "Or as per employment contract if higher"
+    },
+    "overtime": {
+      "rate_multiplier": 1.5,
+      "max_hours_per_day": 4,
+      "max_hours_per_week": 24
+    },
+    "gratuity": {
+      "non_ssf_employees": "15 days basic salary per year of service",
+      "eligibility": "After 1 year of continuous service",
+      "payable_on": "Termination or resignation",
+      "ssf_employees": "Included in SSF contribution (20% employer)"
+    },
+    "minimum_wage_npr_monthly": 17330,
+    "minimum_wage_note": "Updated periodically by government. Verify against latest gazette notification.",
+    "termination_notice_days": 30,
+    "termination_note": "30 days notice or 30 days salary in lieu. Retrenchment: last-in-first-out.",
+    "legal_reference": "Labour Act 2074 (2017)"
+  },
+  "companies_act_2063": {
+    "agm_deadline": "Within 6 months of fiscal year end",
+    "agm_notice_days": 21,
+    "agm_notice_type": "Written notice to all shareholders",
+    "annual_return_filing": "Within 6 months of FY end to OCR",
+    "annual_return_contents": "Financial statements, auditor's report, details of directors/shareholders",
+    "auditor_requirements": "Must be ICAN-registered CA. Cannot be director/employee of company.",
+    "statutory_reserve": {
+      "min_profit_transfer_pct": 10,
+      "reserve_cap_pct_of_paidup": 50,
+      "note": "Must transfer min 10% of net profit to reserve fund each year until reserve = 50% of paid-up capital"
+    },
+    "share_transfer_private": "Board approval required. Update shareholder register. Notify OCR within 30 days.",
+    "one_person_company": "Can have 1 director, 1 shareholder. Minimum capital requirements apply.",
+    "legal_reference": "Companies Act 2063 (2006)"
+  }
+}

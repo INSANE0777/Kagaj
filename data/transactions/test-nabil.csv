@@ -1,0 +1,10 @@
+Date,Description,Cheque,Debit,Credit,Balance
+2025-07-16,Opening Balance,,0,1000000,1000000
+2025-08-15,Deposit - Capital,,0,500000,1500000
+2025-09-01,Office Supplies - ABC Traders,CHQ001,50000,0,1450000
+2025-09-15,Salary Payment,,320000,0,1130000
+2025-10-01,Client A Payment,,0,200000,1330000
+2025-10-15,Rent Payment,,54000,0,1276000
+2025-11-01,Interest Credit,,0,50000,1326000
+2025-12-15,Utility Payment,CHQ002,15000,0,1311000
+2026-01-15,Service Revenue,,0,200000,1511000

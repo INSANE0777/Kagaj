@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="ne">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Credit Note — {{credit_note_number}}</title>
+  <style>
+    body {
+      font-family: 'Noto Sans Devanagari', Arial, sans-serif;
+      font-size: 11px;
+      color: #222;
+      margin: 0;
+      padding: 20px;
+      background: #fff;
+    }
+
+    .credit-note-box {
+      max-width: 800px;
+      margin: 0 auto;
+      border: 1px solid #333;
+      padding: 0;
+    }
+
+    .header {
+      background: #b22222;
+      color: #fff;
+      padding: 15px 20px;
+      text-align: center;
+    }
+
+    .header h1 {
+      margin: 0;
+      font-size: 16px;
+      letter-spacing: 1px;
+    }
+
+    .header .subtitle {
+      font-size: 11px;
+      opacity: 0.85;
+      margin-top: 3px;
+    }
+
+    .original-ref {
+      background: #fff3cd;
+      padding: 10px 15px;
+      border-bottom: 1px solid #333;
+      font-size: 11px;
+    }
+
+    .original-ref strong {
+      color: #b22222;
+    }
+
+    .parties {
+      display: flex;
+      border-bottom: 1px solid #333;
+    }
+
+    .parties .seller,
+    .parties .buyer {
+      flex: 1;
+      padding: 12px 15px;
+    }
+
+    .parties .seller {
+      border-right: 1px solid #333;
+    }
+
+    .parties h3 {
+      margin: 0 0 6px 0;
+      font-size: 10px;
+      text-transform: uppercase;
+      color: #666;
+      letter-spacing: 0.5px;
+    }
+
+    .parties p {
+      margin: 2px 0;
+      font-size: 11px;
+    }
+
+    .credit-meta {
+      display: flex;
+      justify-content: space-between;
+      padding: 10px 15px;
+      border-bottom: 1px solid #333;
+      background: #f9f9f9;
+    }
+
+    .credit-meta div {
+      font-size: 11px;
+    }
+
+    .credit-meta strong {
+      color: #b22222;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    table thead {
+      background: #b22222;
+      color: #fff;
+    }
+
+    table th {
+      padding: 8px 10px;
+      text-align: left;
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    table th.right,
+    table td.right {
+      text-align: right;
+    }
+
+    table th.center,
+    table td.center {
+      text-align: center;
+    }
+
+    table td {
+      padding: 8px 10px;
+      border-bottom: 1px solid #e0e0e0;
+      font-size: 11px;
+    }
+
+    .reason-section {
+      padding: 12px 15px;
+      border-bottom: 1px solid #333;
+      background: #fff8f0;
+    }
+
+    .reason-section h3 {
+      margin: 0 0 6px 0;
+      font-size: 10px;
+      text-transform: uppercase;
+      color: #666;
+    }
+
+    .reason-section p {
+      margin: 0;
+      font-size: 11px;
+    }
+
+    .totals-section {
+      border-top: 2px solid #333;
+    }
+
+    .totals-row {
+      display: flex;
+      justify-content: flex-end;
+      padding: 6px 15px;
+    }
+
+    .totals-row .label {
+      width: 200px;
+      text-align: right;
+      padding-right: 15px;
+      font-size: 11px;
+    }
+
+    .totals-row .value {
+      width: 120px;
+      text-align: right;
+      font-size: 11px;
+    }
+
+    .totals-row.total {
+      background: #b22222;
+      color: #fff;
+      font-weight: bold;
+      font-size: 12px;
+      padding: 10px 15px;
+    }
+
+    .footer-section {
+      padding: 15px 20px;
+      border-top: 1px solid #333;
+      font-size: 10px;
+      color: #666;
+    }
+
+    .signature-area {
+      display: flex;
+      justify-content: space-between;
+      padding: 30px 20px 15px;
+    }
+
+    .signature-box {
+      text-align: center;
+      width: 200px;
+    }
+
+    .signature-box .line {
+      border-top: 1px solid #333;
+      margin-bottom: 4px;
+      padding-top: 5px;
+    }
+
+    .signature-box .label {
+      font-size: 10px;
+      color: #666;
+    }
+
+    .legal-note {
+      text-align: center;
+      padding: 8px;
+      font-size: 9px;
+      color: #999;
+      border-top: 1px solid #e0e0e0;
+    }
+  </style>
+</head>
+<body>
+  <div class="credit-note-box">
+    <!-- Header -->
+    <div class="header">
+      <h1>CREDIT NOTE</h1>
+      <div class="subtitle">क्रेडिट नोट / फिर्ती बिल</div>
+    </div>
+
+    <!-- Original Invoice Reference -->
+    <div class="original-ref">
+      <strong>Original Invoice Reference:</strong> Invoice No: {{original_invoice_number}} | Date: {{original_invoice_date}}
+    </div>
+
+    <!-- Parties -->
+    <div class="parties">
+      <div class="seller">
+        <h3>Issued By / जारीकर्ता</h3>
+        <p><strong>{{seller.name}}</strong></p>
+        <p>PAN: {{seller.pan}}</p>
+        <p>{{seller.address}}</p>
+      </div>
+      <div class="buyer">
+        <h3>Issued To / प्राप्तकर्ता</h3>
+        <p><strong>{{buyer.name}}</strong></p>
+        <p>PAN: {{buyer.pan}}</p>
+        <p>{{buyer.address}}</p>
+      </div>
+    </div>
+
+    <!-- Credit Note Meta -->
+    <div class="credit-meta">
+      <div>Credit Note No: <strong>{{credit_note_number}}</strong></div>
+      <div>Date (BS): <strong>{{date_bs}}</strong></div>
+      <div>Date (AD): <strong>{{date_ad}}</strong></div>
+    </div>
+
+    <!-- Reason -->
+    <div class="reason-section">
+      <h3>Reason for Credit Note / कारण</h3>
+      <p>{{reason}}</p>
+    </div>
+
+    <!-- Items Table -->
+    <table>
+      <thead>
+        <tr>
+          <th class="center" style="width:40px">S.N.</th>
+          <th>Description</th>
+          <th class="center" style="width:60px">Qty</th>
+          <th class="right" style="width:100px">Unit Price</th>
+          <th class="right" style="width:100px">Amount (NPR)</th>
+        </tr>
+      </thead>
+      <tbody>
+        {{#items}}
+        <tr>
+          <td class="center">{{@index}}</td>
+          <td>{{description}}</td>
+          <td class="center">{{quantity}}</td>
+          <td class="right">{{unit_price}}</td>
+          <td class="right">{{amount}}</td>
+        </tr>
+        {{/items}}
+      </tbody>
+    </table>
+
+    <!-- Totals -->
+    <div class="totals-section">
+      <div class="totals-row">
+        <div class="label">Subtotal (excl. VAT):</div>
+        <div class="value">{{subtotal}}</div>
+      </div>
+      <div class="totals-row">
+        <div class="label">VAT @ {{vat_rate}}%:</div>
+        <div class="value">{{vat_amount}}</div>
+      </div>
+      <div class="totals-row total">
+        <div class="label">CREDIT AMOUNT:</div>
+        <div class="value">{{total}}</div>
+      </div>
+    </div>
+
+    <!-- Footer -->
+    <div class="footer-section">
+      <p>This credit note adjusts the original invoice referenced above. The original VAT return for the period of the original invoice may require amendment.</p>
+    </div>
+
+    <!-- Signatures -->
+    <div class="signature-area">
+      <div class="signature-box">
+        <div class="line">Authorized Signatory</div>
+        <div class="label">Issued By / जारीकर्ता</div>
+      </div>
+      <div class="signature-box">
+        <div class="line">Accepted By</div>
+        <div class="label">Received By / प्राप्तकर्ता</div>
+      </div>
+    </div>
+
+    <!-- Legal Note -->
+    <div class="legal-note">
+      This credit note is issued in accordance with VAT Act 2052.
+      <br>यो क्रेडिट नोट भ्याट ऐन, २०५२ अनुसार जारी गरिएको हो।
+    </div>
+  </div>
+</body>
+</html>

@@ -1,0 +1,270 @@
+{
+  "version": "1.0.0",
+  "model": "claude-sonnet-4-6",
+  "grading_model": "claude-haiku-4-5-20251001",
+  "skills": {
+    "accountant": {
+      "directory": "accountant",
+      "scenarios": [
+        {
+          "id": "vat-threshold",
+          "prompt": "A trading company in Kathmandu has annual sales of NPR 60 lakh. Should they register for VAT?",
+          "criteria": [
+            "Correctly identifies NPR 50 lakh threshold",
+            "Recommends VAT registration since 60 lakh exceeds threshold",
+            "Mentions monthly filing obligation",
+            "Mentions 13% VAT rate"
+          ],
+          "expected": "Yes, the company must register for VAT since annual turnover (NPR 60 lakh) exceeds the NPR 50 lakh threshold. They must charge 13% VAT on sales and file monthly returns by the 25th of the following month."
+        },
+        {
+          "id": "vat-calculation",
+          "prompt": "A company has output VAT of NPR 130,000 and input VAT of NPR 50,000 for the month. Calculate their VAT liability.",
+          "criteria": [
+            "Correctly calculates net VAT payable as NPR 80,000",
+            "Shows formula: Output - Input = Net Payable",
+            "Mentions payment deadline (25th of next month)"
+          ],
+          "expected": "Net VAT payable = NPR 130,000 - NPR 50,000 = NPR 80,000. Must be paid by 25th of the following Nepali month."
+        },
+        {
+          "id": "tds-on-rent",
+          "prompt": "My company pays NPR 50,000 per month as office rent. How much TDS should we deduct?",
+          "criteria": [
+            "Correctly identifies 10% TDS rate for rent",
+            "Calculates TDS as NPR 5,000 per month",
+            "Mentions net payment to landlord is NPR 45,000",
+            "References Income Tax Act 2058, Section 88"
+          ],
+          "expected": "TDS on rent is 10%. Deduct NPR 5,000 and pay NPR 45,000 to the landlord. Deposit TDS by 25th of the following month."
+        },
+        {
+          "id": "depreciation",
+          "prompt": "A company bought a vehicle for NPR 3,000,000. Calculate the tax depreciation for the first year.",
+          "criteria": [
+            "Correctly identifies 15% tax depreciation rate for vehicles",
+            "Calculates depreciation as NPR 450,000",
+            "Mentions straight-line method"
+          ],
+          "expected": "Tax depreciation for vehicles is 15% per year. First year depreciation = NPR 3,000,000 x 15% = NPR 450,000."
+        },
+        {
+          "id": "pan-validation",
+          "prompt": "A client gave me their PAN as 12345. Is this a valid PAN number?",
+          "criteria": [
+            "Identifies that PAN must be 9 digits",
+            "States the given PAN is invalid (too short)",
+            "Explains PAN format requirements"
+          ],
+          "expected": "Invalid. PAN must be exactly 9 digits. 12345 is only 5 digits."
+        },
+        {
+          "id": "annual-closing",
+          "prompt": "What are the main steps in the annual closing process for a Nepali company?",
+          "criteria": [
+            "Lists at least 5 key steps",
+            "Mentions depreciation calculation",
+            "Mentions bank reconciliation",
+            "Mentions VAT/TDS reconciliation",
+            "Mentions financial statements preparation",
+            "References fiscal year Shrawan-Ashar"
+          ],
+          "expected": "Steps include: transaction categorization, bank reconciliation, TDS reconciliation, VAT reconciliation, depreciation, provisions, cut-off adjustments, income tax calculation, financial statement generation, statutory audit."
+        },
+        {
+          "id": "nfrs-depreciation-vs-tax",
+          "prompt": "A computer worth NPR 100,000 has a useful life of 5 years per NFRS. What is the NFRS depreciation vs tax depreciation?",
+          "criteria": [
+            "NFRS depreciation: NPR 20,000/year (100,000/5)",
+            "Tax depreciation: NPR 33,330/year (33.33%)",
+            "Explains difference between NFRS and tax rates"
+          ],
+          "expected": "NFRS: NPR 100,000 / 5 years = NPR 20,000/year. Tax: NPR 100,000 x 33.33% = NPR 33,330/year. The difference creates a deferred tax adjustment."
+        }
+      ]
+    },
+    "tax-auditor": {
+      "directory": "tax-auditor",
+      "scenarios": [
+        {
+          "id": "tds-compliance",
+          "prompt": "A construction company paid NPR 5,000,000 for a building contract but did not deduct TDS. What is their exposure?",
+          "criteria": [
+            "Identifies 3% TDS rate for construction contracts",
+            "Calculates TDS as NPR 150,000",
+            "Mentions penalty equal to TDS amount (NPR 150,000)",
+            "References Income Tax Act 2058, Section 96",
+            "Mentions interest at 15% per annum"
+          ],
+          "expected": "TDS should have been 3% = NPR 150,000. Under Section 96, the company is liable for the TDS amount as penalty (NPR 150,000) plus interest at 15% per annum."
+        },
+        {
+          "id": "vat-audit-cross-check",
+          "prompt": "During a VAT audit, I found sales register shows NPR 10,000,000 but VAT return shows NPR 8,000,000. What's the issue?",
+          "criteria": [
+            "Identifies under-reporting of NPR 2,000,000 in sales",
+            "Calculates VAT shortfall as NPR 260,000 (13% of 2M)",
+            "Mentions penalties for incorrect return",
+            "Suggests cross-verification with bank deposits"
+          ],
+          "expected": "Under-reported sales of NPR 2,000,000. VAT shortfall = NPR 260,000 (13%). This could indicate tax evasion. Check bank deposits for unreported income. Penalties apply under VAT Act 2052, Section 27."
+        },
+        {
+          "id": "late-vat-filing",
+          "prompt": "A company filed their Shrawan 2082 VAT return 30 days late. The tax due was NPR 100,000. What penalties apply?",
+          "criteria": [
+            "Identifies late filing penalty at 0.1% per day",
+            "Calculates penalty as NPR 3,000 (0.1% x 30 days x 100,000)",
+            "Mentions potential additional penalties for non-filing",
+            "References VAT Act 2052, Section 27"
+          ],
+          "expected": "Late filing penalty: 0.1% per day x 30 days = 3% of NPR 100,000 = NPR 3,000. Under VAT Act 2052, Section 27, additional penalties may apply."
+        },
+        {
+          "id": "income-tax-minimum",
+          "prompt": "A company has turnover of NPR 10,000,000 but reports a loss. Do they still need to pay income tax?",
+          "criteria": [
+            "Mentions minimum tax of 1% of turnover",
+            "Calculates minimum tax as NPR 100,000",
+            "Explains this applies even when there is a loss"
+          ],
+          "expected": "Yes, minimum tax applies. 1% of turnover = NPR 100,000. This is payable even when the company reports a loss."
+        },
+        {
+          "id": "tds-salary-audit",
+          "prompt": "An employee earns NPR 15,00,000 annually and is unmarried. Verify if the employer's TDS deduction of NPR 300,000 is correct.",
+          "criteria": [
+            "Calculates correct tax using slabs",
+            "Slab 0-4,00,000 @ 1% = 4,000",
+            "Slab 4,00,000-5,00,000 @ 10% = 10,000",
+            "Slab 5,00,000-7,00,000 @ 20% = 40,000",
+            "Slab 7,00,000-15,00,000 @ 30% = 2,40,000",
+            "Total = 2,94,000",
+            "Identifies over-deduction of NPR 6,000"
+          ],
+          "expected": "Correct tax: 4,000 + 10,000 + 40,000 + 2,40,000 = NPR 2,94,000. Employer deducted NPR 300,000 — over-deducted by NPR 6,000. Employee should claim refund."
+        }
+      ]
+    },
+    "statutory-auditor": {
+      "directory": "statutory-auditor",
+      "scenarios": [
+        {
+          "id": "audit-opinion-clean",
+          "prompt": "All financial statements are in order, NFRS compliant, no material issues found. What opinion should be issued?",
+          "criteria": [
+            "Recommends Unqualified opinion (बिनासर्ते)",
+            "Mentions NFRS compliance",
+            "References NCA Act 2053",
+            "Describes audit report structure"
+          ],
+          "expected": "Issue an Unqualified (clean) opinion. The financial statements present fairly in accordance with NFRS."
+        },
+        {
+          "id": "audit-going-concern",
+          "prompt": "A company has negative net worth and declining revenues for 3 years. How should this affect the audit report?",
+          "criteria": [
+            "Assesses going concern risk as high",
+            "Considers qualified or adverse opinion",
+            "Mentions going concern paragraph in audit report",
+            "References NSA requirements",
+            "Evaluates management's plans"
+          ],
+          "expected": "High going concern risk. Need to evaluate management's plans. May require emphasis of matter paragraph or modification of opinion."
+        },
+        {
+          "id": "audit-materiality",
+          "prompt": "A company has revenue of NPR 50,000,000 and profit of NPR 5,000,000. What is a reasonable materiality level?",
+          "criteria": [
+            "Suggests 1-2% of revenue (NPR 500,000-1,000,000) or",
+            "Suggests 5-10% of profit (NPR 250,000-500,000)",
+            "Explains materiality is a professional judgment",
+            "Mentions performance materiality as a percentage of overall materiality"
+          ],
+          "expected": "Revenue-based: 1-2% = NPR 500,000-1,000,000. Profit-based: 5-10% = NPR 250,000-500,000. Use the lower of the two for conservative approach."
+        },
+        {
+          "id": "audit-related-party",
+          "prompt": "The company has significant transactions with a director's other company. What are the audit considerations?",
+          "criteria": [
+            "Identifies this as a related party transaction",
+            "Mentions NFRS disclosure requirements",
+            "Checks arm's length pricing",
+            "Requires disclosure in notes to financial statements",
+            "References Companies Act 2063"
+          ],
+          "expected": "Must verify: arm's length pricing, full disclosure in notes, board approval, compliance with Companies Act 2063 related party provisions."
+        }
+      ]
+    },
+    "tax-advisor": {
+      "directory": "tax-advisor",
+      "scenarios": [
+        {
+          "id": "income-tax-salary",
+          "prompt": "I am unmarried and earn NPR 12,00,000 per year from salary. How much income tax do I owe?",
+          "criteria": [
+            "Uses correct progressive slabs for unmarried",
+            "Calculates: 4,000 + 10,000 + 40,000 + 1,50,000",
+            "Total = NPR 2,04,000",
+            "Mentions TDS is deducted by employer"
+          ],
+          "expected": "Tax: 1% on 4,00,000 (4,000) + 10% on 1,00,000 (10,000) + 20% on 2,00,000 (40,000) + 30% on 5,00,000 (1,50,000) = NPR 2,04,000."
+        },
+        {
+          "id": "capital-gains-listed",
+          "prompt": "I sold NEPSE-listed shares for NPR 200,000 that I bought for NPR 150,000. What tax do I owe?",
+          "criteria": [
+            "Identifies 5% flat rate for listed shares",
+            "Capital gain = NPR 50,000",
+            "Tax = NPR 2,500 (5%)",
+            "Mentions broker deducts at source"
+          ],
+          "expected": "Capital gain = NPR 200,000 - NPR 150,000 = NPR 50,000. Tax at 5% = NPR 2,500. Broker deducts this at source during settlement."
+        },
+        {
+          "id": "capital-gains-unlisted",
+          "prompt": "I sold unlisted shares held for 2 years at 50% profit. What is the capital gains tax rate?",
+          "criteria": [
+            "Identifies 7.5% rate for unlisted shares held 1-3 years",
+            "Applies rate to the gain amount",
+            "Mentions self-declaration requirement"
+          ],
+          "expected": "Unlisted shares held for 1-3 years: 7.5% rate applies. Self-declaration required."
+        },
+        {
+          "id": "remittance-tax",
+          "prompt": "I want to send NPR 500,000 abroad. Is there any tax?",
+          "criteria": [
+            "Identifies 5% remittance tax",
+            "Calculates tax as NPR 25,000",
+            "Mentions this is on outward remittances",
+            "References FINTTA 2075"
+          ],
+          "expected": "Yes, 5% remittance tax applies on outward remittances. NPR 500,000 x 5% = NPR 25,000."
+        },
+        {
+          "id": "rental-income",
+          "prompt": "I rent out my apartment for NPR 30,000/month. How is this taxed?",
+          "criteria": [
+            "Tenant deducts 10% TDS = NPR 3,000/month",
+            "Annual rental income = NPR 360,000",
+            "Mentions deductions (property tax, insurance, maintenance)",
+            "Includes in total income for income tax calculation"
+          ],
+          "expected": "Tenant deducts 10% TDS = NPR 3,000/month. Annual income = NPR 360,000. Can deduct property tax, insurance, and maintenance. Net rental income added to total income."
+        },
+        {
+          "id": "insurance-deduction",
+          "prompt": "Can I deduct my life insurance premium of NPR 30,000 from my income tax?",
+          "criteria": [
+            "Identifies NPR 25,000 limit for life insurance",
+            "Only NPR 25,000 can be deducted (not full 30,000)",
+            "Mentions separate medical insurance deduction limit"
+          ],
+          "expected": "Life insurance premium deduction is capped at NPR 25,000. You can deduct NPR 25,000, not the full NPR 30,000."
+        }
+      ]
+    }
+  }
+}

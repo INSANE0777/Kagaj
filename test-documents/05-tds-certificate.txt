@@ -1,0 +1,48 @@
+TDS CERTIFICATE
+(स्रोतमा कर कटौती प्रमाणपत्र)
+
+Under Section 87, Income Tax Act 2058
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Employer: DIGITAL NEPAL PVT LTD
+Employer PAN: 556677889
+Address: Thapathali, Kathmandu
+
+Employee: Sita Sharma
+Employee PAN: 998877665
+Citizenship No: 29-01-75-12345
+
+Period: Fiscal Year 2082/83 (Shrawan 2082 - Ashar 2083)
+
+SALARY DETAILS:
+  Basic Salary (Monthly):        NPR 65,000.00
+  Dearness Allowance:            NPR 10,000.00
+  Housing Allowance:             NPR  8,000.00
+  Transport Allowance:           NPR  5,000.00
+  Gross Monthly Salary:          NPR 88,000.00
+
+  Annual Gross Salary:           NPR 10,56,000.00
+  Employer SSF Contribution:     NPR   1,40,000.00 (20% of basic)
+
+TDS COMPUTATION:
+  Annual Taxable Income:         NPR 10,56,000.00
+  Tax on progressive slabs:      NPR    87,000.00
+  SSF Exempt (1% SST):           NPR     5,000.00
+  Net Tax Liability:             NPR    82,000.00
+
+  Monthly TDS Deducted:          NPR     6,833.33
+  Total TDS Deducted (12 months):NPR    82,000.00
+
+DEDUCTIONS:
+  Employee SSF (11%):            NPR   7,150.00/month
+  CIT Contribution:              NPR   5,000.00/month
+
+CERTIFICATION:
+  I certify that the above TDS has been deducted and deposited
+  with the Inland Revenue Department as per law.
+
+  Signature: _______________
+  Name: Hari Prasad Adhikari
+  Designation: Finance Manager
+  Date: 2083-01-15 (BS) / 2026-04-27 (AD)

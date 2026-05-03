@@ -1,0 +1,33 @@
+CLOUDTECH CONSULTING
+VAT Invoice
+━━━━━━━━━━━━━━━━━━━━━━━━
+
+Invoice No: CC-2082-0089
+Date: 2082-06-15 (BS) / 2026-02-27 (AD)
+
+Seller:
+  Name: CloudTech Consulting
+  PAN: 667788990
+  Address: Baneshwor, Kathmandu
+  VAT Registered: Yes
+
+Buyer:
+  Name: Digital Nepal Pvt Ltd
+  PAN: 556677889
+
+Description: Cloud infrastructure consulting and
+AWS migration planning - Phase 1
+
+Hours: 40 hours @ NPR 3,500/hour
+
+  Subtotal: NPR 140,000.00
+  VAT @ 13%: NPR  18,200.00
+  TOTAL: NPR 158,200.00
+
+Payment: Bank Transfer within 15 days
+Account: NIC Asia Bank, A/C 987654321
+
+Note: VAT invoice issued. TDS applicable at 1.5%
+(Sec 88, ITA 2058 - consultancy with VAT invoice).
+TDS = NPR 158,200 x 1.5% = NPR 2,373.00
+Net payable = NPR 155,827.00

@@ -1,0 +1,66 @@
+{
+  "version": "1.0.0",
+  "last_updated": "2026-05-03",
+  "sources": [
+    {
+      "name": "Inland Revenue Department (IRD)",
+      "url": "https://www.ird.gov.np",
+      "used_for": "Tax rates, forms, circulars, e-filing portal, PAN registration",
+      "language": "English/Nepali"
+    },
+    {
+      "name": "Ministry of Finance",
+      "url": "https://mof.gov.np",
+      "used_for": "Finance Act (annual tax changes), budget, fiscal policy",
+      "language": "English/Nepali"
+    },
+    {
+      "name": "ICAN (Institute of Chartered Accountants of Nepal)",
+      "url": "https://www.ican.org.np",
+      "used_for": "NFRS/NAS standards, audit guidelines, NEP (Nepal Engagement Standards), code of ethics",
+      "language": "English"
+    },
+    {
+      "name": "Office of the Company Registrar (OCR)",
+      "url": "https://www.ocr.gov.np",
+      "used_for": "Company registration, annual filing, share transfer rules, MOA/AOA formats",
+      "language": "English/Nepali"
+    },
+    {
+      "name": "Nepal Rastra Bank (NRB)",
+      "url": "https://www.nrb.org.np",
+      "used_for": "Foreign exchange regulations, banking regulations, interest rate policy",
+      "language": "English/Nepali"
+    },
+    {
+      "name": "Nepal Stock Exchange (NEPSE)",
+      "url": "https://www.nepalstock.com",
+      "used_for": "Listed share prices, capital gains tax on listed shares, market data",
+      "language": "English"
+    },
+    {
+      "name": "Securities Board of Nepal (SEBON)",
+      "url": "https://www.sebon.gov.np",
+      "used_for": "Securities regulations, IPO/FPO rules, capital market regulations",
+      "language": "English"
+    },
+    {
+      "name": "Department of Foreign Employment",
+      "url": "https://www.dofe.gov.np",
+      "used_for": "Foreign employment regulations, remittance rules",
+      "language": "English/Nepali"
+    },
+    {
+      "name": "Nepal Law Commission",
+      "url": "https://lawcommission.gov.np",
+      "used_for": "Income Tax Act 2058, VAT Act 2052, NCA Act 2053, Company Act 2063, Labor Act 2074 full text",
+      "language": "English/Nepali"
+    },
+    {
+      "name": "data.gov.np",
+      "url": "https://data.gov.np",
+      "used_for": "Open government data, statistical reports",
+      "language": "English"
+    }
+  ]
+}

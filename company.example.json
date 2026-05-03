@@ -1,0 +1,52 @@
+{
+  "company_name_nepali": "नमूना कम्पनी प्रा. लि.",
+  "company_name_english": "Sample Company Pvt. Ltd.",
+  "pan_number": "123456789",
+  "registration_number": "12345/067",
+  "registered_office": "Kathmandu, Nepal",
+  "industry": "IT",
+  "legal_form": "Private Limited",
+  "fiscal_year": {
+    "start_bs": "2082-01-01",
+    "end_bs": "2082-12-30",
+    "start_ad": "2025-07-16",
+    "end_ad": "2026-07-15",
+    "is_first_year": false
+  },
+  "vat_registered": true,
+  "tds_applicable": true,
+  "vat_payment_frequency": "monthly",
+  "tax": {
+    "income_tax_rate": 25,
+    "vat_rate": 13,
+    "_comment": "income_tax_rate: 25 for most, 20 for banks/FIs, 30 for general insurance"
+  },
+  "ird_office": "Large Taxpayer Office",
+  "bank_accounts": [
+    {
+      "bank_name": "Nabil Bank",
+      "account_number": "1234567890123",
+      "account_type": "current",
+      "account_label": "Primary Account"
+    }
+  ],
+  "shareholders": [
+    {
+      "name": "Shareholder Name",
+      "citizenship_no": "12-34-56-78901",
+      "shares": 1000,
+      "percentage": 100
+    }
+  ],
+  "authorized_capital": 1000000,
+  "paid_up_capital": 1000000,
+  "directors": [
+    {
+      "name": "Director Name",
+      "citizenship_no": "12-34-56-78901",
+      "position": "Managing Director",
+      "appointed_date_ad": "2020-01-01"
+    }
+  ],
+  "_comment": "Fill in your company details. Copy to company.json before use."
+}

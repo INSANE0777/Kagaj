@@ -1,0 +1,114 @@
+{
+  "scenario": "Non-Resident Nepali with Nepal-source income",
+  "description": "A Nepali citizen working in the Gulf who also earns rental income from a Kathmandu property and has bank deposits in Nepal. Demonstrates non-resident taxation, foreign employment exemption, and TDS on Nepal-source income.",
+  "taxpayer": {
+    "name": "Dipak Rai",
+    "pan": "778899001",
+    "status": "married",
+    "residential_status": "non-resident",
+    "days_in_nepal_fy": 45,
+    "citizenship": "Nepali",
+    "country_of_employment": "Qatar"
+  },
+  "income": {
+    "foreign_employment": {
+      "employer": "Qatar Construction Co.",
+      "annual_salary_qar": 72000,
+      "annual_salary_npr_equivalent": 2400000,
+      "days_worked_abroad": 320,
+      "tax_treatment": "EXEMPT - Foreign employment income of Nepali citizen, Section 10(ka) proviso"
+    },
+    "rental_nepal": {
+      "property_location": "Kathmandu Metropolitan City, Ward 4",
+      "monthly_rent": 25000,
+      "annual_rent": 300000,
+      "property_tax_paid": 12000,
+      "net_rental_income": 288000,
+      "tax_treatment": "TAXABLE - Nepal-source income, 10% TDS by tenant",
+      "tds_deducted": 30000
+    },
+    "bank_deposits_nepal": {
+      "total_deposits": 2000000,
+      "interest_earned": 140000,
+      "banks": [
+        { "bank": "NMB Bank", "deposit": 1000000, "interest": 70000, "tds": 10500 },
+        { "bank": "Kumari Bank", "deposit": 1000000, "interest": 70000, "tds": 10500 }
+      ],
+      "total_tds": 21000,
+      "tax_treatment": "TAXABLE - 15% TDS on interest (final tax for non-residents)"
+    },
+    "remittance": {
+      "amount_sent_to_nepal": 1500000,
+      "tax_treatment": "NOT TAXED - Inward remittance is not income; it is transfer of foreign earnings",
+      "note": "Remittance service provider may charge service fee but no income tax applies"
+    }
+  },
+  "deductions": {
+    "life_insurance_premium_nepal": 20000,
+    "note": "Non-residents can claim limited deductions on Nepal-source income. Verify eligibility with IRD."
+  },
+  "tax_computation": {
+    "foreign_employment_income": 2400000,
+    "foreign_employment_tax": 0,
+    "foreign_employment_note": "Fully exempt per Section 10(ka) proviso for Nepali citizens",
+
+    "nepal_rental_income": {
+      "gross": 300000,
+      "less_property_tax": 12000,
+      "less_deductions": 20000,
+      "assessable": 268000,
+      "tax_rate": "slab rates",
+      "slab_wise_tax": [
+        { "slab": "0 - 500,000", "income": 268000, "rate": "1%", "tax": 2680 }
+      ],
+      "tax_on_rental": 2680,
+      "tds_by_tenant": 30000,
+      "note": "TDS exceeds tax liability; refund of NPR 27,320 can be claimed on rental income alone"
+    },
+
+    "nepal_interest_income": {
+      "gross": 140000,
+      "tds_deducted": 21000,
+      "tax_rate": "15% (final withholding for non-residents)",
+      "tax_treatment": "TDS at 15% is the final tax on interest for non-residents",
+      "additional_tax_due": 0
+    },
+
+    "total_nepal_tax_liability": 2680,
+    "total_tds_paid": 51000,
+    "refund_due": 48320,
+    "note": "Substantial refund due to TDS on rental exceeding slab-rate tax"
+  },
+  "filing": {
+    "form": "Form 50 (non-resident return)",
+    "deadline": "Ashwin 30, 2082",
+    "filing_method": "Online via ird.gov.np or through authorized representative in Nepal",
+    "documents_needed": [
+      "PAN card copy",
+      "Citizenship certificate",
+      "Passport (with entry/exit stamps showing days in Nepal)",
+      "Rental agreement (Kiraya Samjhauta)",
+      "Property tax receipt (Malpot Rasid)",
+      "Bank interest certificates from NMB Bank and Kumari Bank",
+      "Employment contract or salary certificate from Qatar employer",
+      "Proof of remittance (if claiming remittance is not taxable)",
+      "Life insurance premium receipt (if claiming deduction)",
+      "Power of Attorney (if filing through representative)"
+    ]
+  },
+  "special_considerations": [
+    "Non-resident status confirmed: only 45 days in Nepal (below 182-day threshold)",
+    "Foreign employment income is fully exempt -- do not include in taxable income",
+    "Only Nepal-source income (rental + interest) is taxable",
+    "Bank interest TDS at 15% is generally final for non-residents",
+    "Rental TDS at 10% is provisional credit against slab-rate tax on rental income",
+    "Inward remittance from abroad is NOT income and is NOT taxable",
+    "Consider appointing a tax representative in Nepal for filing and communication",
+    "If dipak returns to Nepal for 182+ days in a future FY, he becomes resident and all income is taxable"
+  ],
+  "metadata": {
+    "fiscal_year": "2081/82",
+    "currency": "NPR (with QAR equivalent for foreign income)",
+    "purpose": "Test case for non-resident Nepali taxation"
+  }
+}

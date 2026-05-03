@@ -1,0 +1,72 @@
+{
+  "name": "Ram Bahadur Shrestha",
+  "pan": "987654321",
+  "status": "unmarried",
+  "residential_status": "resident",
+  "filing_status": "individual",
+  "fiscal_year": "2081/82",
+  "employment": {
+    "employer": "Tech Nepal Pvt. Ltd.",
+    "employer_pan": "601234567",
+    "annual_salary": 1200000,
+    "bonus": 100000,
+    "allowances": {
+      "housing": 120000,
+      "transport": 60000,
+      "communication": 12000
+    }
+  },
+  "rental_income": {
+    "monthly_rent": 30000,
+    "tenant_name": "Bista Traders",
+    "tenant_pan": "509876543",
+    "property_tax_paid": 15000,
+    "maintenance_expenses": 20000
+  },
+  "investments": {
+    "bank_interest": {
+      "total": 50000,
+      "accounts": [
+        { "bank": "Nepal Investment Bank", "interest": 25000, "tds_deducted": 3750 },
+        { "bank": "NIC Asia Bank", "interest": 25000, "tds_deducted": 3750 }
+      ]
+    },
+    "dividends": {
+      "total": 20000,
+      "source": "Nepal Telecom",
+      "tds_deducted": 1000
+    },
+    "nepse_sales": [
+      {
+        "stock": "NABIL",
+        "quantity": 100,
+        "cost_basis": 200000,
+        "sale_proceeds": 300000,
+        "gain": 100000,
+        "tds_deducted": 5000
+      }
+    ]
+  },
+  "deductions": {
+    "life_insurance_premium": 25000,
+    "medical_insurance_premium": 10000,
+    "cit_contribution": 50000,
+    "pf_contribution_employee": 48000,
+    "donations": [
+      { "organization": "Prime Minister Relief Fund", "amount": 10000 }
+    ]
+  },
+  "tds_summary": {
+    "salary_tds_annual": 132000,
+    "interest_tds": 7500,
+    "dividend_tds": 1000,
+    "capital_gains_tds": 5000,
+    "rent_tds": 3600,
+    "total_tds": 149100
+  },
+  "metadata": {
+    "purpose": "Example taxpayer profile for Kagaj tax-advisor testing",
+    "notes": "Combines salary, rental, investment, and capital gains income",
+    "currency": "NPR"
+  }
+}

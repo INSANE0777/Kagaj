@@ -1,0 +1,64 @@
+{
+  "scenario": "Salaried employee with no other income sources",
+  "description": "An unmarried individual earning a salary of NPR 800,000 per year. Simplest tax scenario: one employer, one income head, standard deductions.",
+  "taxpayer": {
+    "name": "Sita Thapa",
+    "pan": "112233445",
+    "status": "unmarried",
+    "residential_status": "resident"
+  },
+  "income": {
+    "employment": {
+      "employer": "Everest Software Solutions",
+      "annual_basic_salary": 600000,
+      "allowances": {
+        "housing": 100000,
+        "transport": 50000,
+        "other": 50000
+      },
+      "bonus": 0,
+      "annual_gross_salary": 800000
+    }
+  },
+  "deductions": {
+    "cit_contribution": 50000,
+    "life_insurance_premium": 20000,
+    "medical_insurance_premium": 0,
+    "donations": 0,
+    "total_deductions": 70000
+  },
+  "tax_computation": {
+    "gross_income": 800000,
+    "less_deductions": 70000,
+    "assessable_income": 730000,
+    "slab_wise_tax": [
+      { "slab": "0 - 500,000", "income": 500000, "rate": "1%", "tax": 5000 },
+      { "slab": "500,001 - 700,000", "income": 200000, "rate": "10%", "tax": 20000 },
+      { "slab": "700,001 - 730,000", "income": 30000, "rate": "20%", "tax": 6000 }
+    ],
+    "total_tax_liability": 31000,
+    "tds_by_employer": 31000,
+    "balance_payable": 0
+  },
+  "filing": {
+    "form": "Form 51 (salary-only return)",
+    "deadline": "Ashwin 30, 2082",
+    "documents_needed": [
+      "Salary certificate from employer",
+      "TDS certificate (Form 49A) from employer",
+      "CIT contribution statement",
+      "Life insurance premium receipt",
+      "PAN card copy"
+    ]
+  },
+  "notes": [
+    "This is the simplest filing scenario for a salaried individual.",
+    "Employer handles all TDS, so filing is mainly for compliance and to claim deduction-based refund.",
+    "If TDS was deducted without considering CIT/insurance, a refund of NPR 7,300 may be due."
+  ],
+  "metadata": {
+    "fiscal_year": "2081/82",
+    "currency": "NPR",
+    "purpose": "Test case for salary-only tax computation"
+  }
+}

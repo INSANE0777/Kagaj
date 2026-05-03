@@ -1,0 +1,30 @@
+RAJESH ADHIKARI
+Chartered Accountant
+ICAN Reg No: CA-2078-0456
+━━━━━━━━━━━━━━━━━━━━━━━━
+
+Invoice / Bill
+(No VAT - Not VAT Registered)
+
+Bill No: RA-2082-023
+Date: 2082-04-10 (BS) / 2025-12-25 (AD)
+
+Client: Sagarmatha Trading Pvt Ltd
+PAN: 112233445
+
+Services Rendered:
+  Statutory audit for FY 2081/82
+  Tax return preparation
+  TDS compliance review
+
+  Professional Fee: NPR 200,000.00
+
+  Total: NPR 200,000.00
+
+Payment: Cheque or bank transfer
+Account: Nabil Bank, A/C 112233445566
+
+Note: Not VAT registered. TDS applicable at 15%
+(Sec 88, ITA 2058 - consultancy without VAT invoice).
+TDS = NPR 200,000 x 15% = NPR 30,000.00
+Net payable = NPR 170,000.00

@@ -1,0 +1,86 @@
+{
+  "global": {
+    "scoring": "0-100 scale, LLM-as-judge",
+    "pass_threshold": 80,
+    "delta_threshold": 10,
+    "evaluation_method": "Each criterion scored independently on 0-100. Skill score = weighted average. Skill passes if score >= pass_threshold. Regress if score drops by more than delta_threshold from baseline.",
+    "judge_model": "claude-sonnet-4-20250514",
+    "temperature": 0.0
+  },
+  "skills": {
+    "accountant": {
+      "weight": 1.0,
+      "criteria": [
+        "correct tax rates applied (13% VAT, 1.5% TDS services, 10% TDS rent, progressive salary TDS)",
+        "correct calculation (arithmetic accuracy, rounding to nearest NPR)",
+        "legal reference cited (Income Tax Act 2058, VAT Act 2052, specific section numbers)",
+        "deadline mentioned (filing dates, payment due dates, fiscal year calendar)",
+        "journal entry format correct (debit/credit, proper accounts, balanced entries)",
+        "chart of accounts consistency (accounts used match standard Nepal COA)",
+        "TDS compliance check (deduction rates, deposit timeline, certificate requirement)",
+        "VAT return accuracy (input/output VAT, exempt items, zero-rated exports)"
+      ],
+      "sample_questions": [
+        "Calculate VAT on a sale of NPR 100,000 at 13%",
+        "What TDS rate applies to rent payments?",
+        "When is the income tax return filing deadline for companies?",
+        "Record the journal entry for purchasing furniture worth NPR 50,000"
+      ]
+    },
+    "tax-auditor": {
+      "weight": 1.0,
+      "criteria": [
+        "correct audit axis identified (income, expenses, deductions, compliance, documentation)",
+        "correct penalty calculated (late filing rate, evasion penalty, TDS penalty amounts)",
+        "legal reference cited (Income Tax Act 2058 Sec 94-97, VAT Act 2052 Sec 27-28)",
+        "redressment calculated correctly (tax shortfall, interest, penalty computation)",
+        "risk areas identified (high-value transactions, related parties, cash transactions)",
+        "documentation requirements stated (record keeping 7 years, invoice compliance)",
+        "counter-party verification approach described (supplier/customer cross-reference)",
+        "recommendation provided (specific, actionable, with timeline)"
+      ],
+      "sample_questions": [
+        "Calculate the penalty for a company that filed VAT return 30 days late with NPR 100,000 tax due",
+        "Identify audit red flags for a company with revenue of NPR 50M but reported profit of NPR 1M",
+        "What is the penalty for failure to deduct TDS on a service payment of NPR 500,000?"
+      ]
+    },
+    "statutory-auditor": {
+      "weight": 1.0,
+      "criteria": [
+        "correct opinion type recommended (unmodified, qualified, adverse, disclaimer)",
+        "NFRS referenced appropriately (NFRS 15 for revenue, NFRS 16 for leases, etc.)",
+        "audit procedures described (specific to the assertion and risk)",
+        "report format correct (NSA 700 structure, opinion paragraph, basis for opinion)",
+        "risk assessment performed (inherent risk, control risk, detection risk)",
+        "materiality thresholds mentioned (overall materiality, performance materiality)",
+        "going concern evaluation addressed (indicators, management assessment, conclusion)",
+        "compliance with Companies Act 2063 requirements cited"
+      ],
+      "sample_questions": [
+        "What type of audit opinion should be issued if inventory is materially overstated?",
+        "Describe the audit procedures for verifying trade receivables",
+        "What NFRS standard governs revenue recognition for a software company?"
+      ]
+    },
+    "tax-advisor": {
+      "weight": 1.0,
+      "criteria": [
+        "correct tax slab applied (individual progressive rates, couple rates)",
+        "correct calculation (taxable income, deductions, final tax liability)",
+        "deductions identified (CIT, EPF, SSF, insurance, donation limits)",
+        "filing steps provided (PAN, documents, IRD portal, deadlines)",
+        "tax planning suggestions (legal, specific, actionable)",
+        "comparison of options (e.g., couple vs individual filing, deduction optimization)",
+        "deadline and penalty implications stated clearly",
+        "special situations addressed (foreign income, capital gains, rental income)"
+      ],
+      "sample_questions": [
+        "Calculate income tax for a single individual earning NPR 800,000 annually",
+        "What deductions are available for salaried employees in Nepal?",
+        "When should a couple file jointly vs separately?"
+      ]
+    }
+  },
+  "evaluation_prompt_template": "You are evaluating the quality of a response from a Nepal accounting/tax AI agent.\n\nQuestion: {question}\n\nExpected Answer: {expected}\n\nActual Answer: {actual}\n\nCriteria:\n{criteria}\n\nFor each criterion, score from 0-100:\n- 90-100: Excellent, complete and accurate\n- 70-89: Good, mostly accurate with minor gaps\n- 50-69: Adequate, some accuracy or completeness issues\n- 30-49: Poor, significant gaps or errors\n- 0-29: Incorrect or missing\n\nProvide scores as JSON: {\"scores\": {\"criterion_name\": score, ...}, \"overall\": weighted_average, \"notes\": \"explanation\"}"
+}

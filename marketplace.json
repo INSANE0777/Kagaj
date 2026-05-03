@@ -1,0 +1,17 @@
+{
+  "name": "kagaj",
+  "version": "1.0.0",
+  "description": "AI agent skills for Nepali accounting, tax, and compliance (FY 2082/83)",
+  "description_nepali": "नेपाली लेखा, कर र अनुपालनको लागि AI एजेन्ट सीपहरू",
+  "language": "ne",
+  "country": "NP",
+  "license": "MIT",
+  "skills": [
+    {"name": "accountant", "directory": "accountant", "description": "Bookkeeping, VAT, TDS, depreciation, annual closing, financial statements"},
+    {"name": "tax-auditor", "directory": "tax-auditor", "description": "IRD audit simulation on 6 axes with penalty calculations"},
+    {"name": "statutory-auditor", "directory": "statutory-auditor", "description": "Statutory audit under NCA Act 2053, NFRS compliance"},
+    {"name": "tax-advisor", "directory": "tax-advisor", "description": "Personal income tax, capital gains, SSF/EPF, property tax"}
+  ],
+  "integrations": ["bank-statement", "esewa", "khalti"],
+  "platforms": ["claude-code", "cursor", "cline", "codex", "aider", "windsurf"]
+}

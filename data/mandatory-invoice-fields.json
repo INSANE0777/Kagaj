@@ -1,0 +1,40 @@
+{
+  "version": "1.0.0",
+  "last_updated": "2026-05-03",
+  "source": "VAT Act 2052, Section 16",
+  "vat_invoice": {
+    "fields": [
+      {"field": "invoice_number", "description": "Sequential unique number", "required": true},
+      {"field": "invoice_date", "description": "Date of issue (BS or AD)", "required": true},
+      {"field": "seller_pan", "description": "Seller PAN number (9 digits)", "required": true},
+      {"field": "seller_name", "description": "Seller business name", "required": true},
+      {"field": "seller_address", "description": "Seller registered address", "required": true},
+      {"field": "buyer_name", "description": "Buyer name", "required": true},
+      {"field": "buyer_pan", "description": "Buyer PAN (if registered)", "required": false},
+      {"field": "item_description", "description": "Description of goods/services", "required": true},
+      {"field": "quantity", "description": "Quantity", "required": true},
+      {"field": "unit_price", "description": "Rate per unit (excluding VAT)", "required": true},
+      {"field": "amount", "description": "Total amount (excluding VAT)", "required": true},
+      {"field": "vat_rate", "description": "VAT rate (13%)", "required": true},
+      {"field": "vat_amount", "description": "VAT amount", "required": true},
+      {"field": "total_amount", "description": "Total including VAT", "required": true},
+      {"field": "payment_terms", "description": "Payment terms", "required": false},
+      {"field": "tds_amount", "description": "TDS deducted (if applicable)", "required": false}
+    ]
+  },
+  "credit_note": {
+    "additional_fields": [
+      {"field": "original_invoice_number", "description": "Reference to original invoice", "required": true},
+      {"field": "reason", "description": "Reason for credit note", "required": true}
+    ]
+  },
+  "validation_rules": {
+    "pan_format": "^\\d{9}$",
+    "vat_rate_default": 13,
+    "vat_calculation": "vat_amount = amount * vat_rate / 100",
+    "total_calculation": "total_amount = amount + vat_amount",
+    "sequential_numbering": "Invoice numbers must be sequential with no gaps within a fiscal year",
+    "date_format_bs": "YYYY-MM-DD (Bikram Sambat)",
+    "date_format_ad": "YYYY-MM-DD (Anno Domini)"
+  }
+}

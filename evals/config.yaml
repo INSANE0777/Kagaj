@@ -1,0 +1,118 @@
+# Kagaj Eval Runner Configuration
+# Runs evaluation tests against Kagaj skills to measure quality and detect regressions.
+
+project: kagaj
+version: "1.0.0"
+description: "Evaluation harness for Kagaj accounting/tax agent skills"
+
+# ─── Runner Settings ──────────────────────────────────────────────────────────
+runner:
+  model: claude-sonnet-4-20250514
+  judge_model: claude-sonnet-4-20250514
+  temperature: 0.0
+  max_tokens: 4096
+  timeout_seconds: 120
+  retry_on_failure: true
+  max_retries: 2
+
+# ─── Evaluation Targets ──────────────────────────────────────────────────────
+skills:
+  - name: accountant
+    path: accountant/SKILL.md
+    eval_file: evals/accountant.jsonl
+    weight: 1.0
+    categories:
+      - vat
+      - tds
+      - journal-entries
+      - annual-closing
+      - tax-rates
+
+  - name: tax-auditor
+    path: tax-auditor/SKILL.md
+    eval_file: evals/tax-auditor.jsonl
+    weight: 1.0
+    categories:
+      - audit-axis
+      - penalties
+      - redressments
+      - documentation
+
+  - name: statutory-auditor
+    path: statutory-auditor/SKILL.md
+    eval_file: evals/statutory-auditor.jsonl
+    weight: 1.0
+    categories:
+      - audit-opinion
+      - nfrs
+      - procedures
+      - report-format
+
+  - name: tax-advisor
+    path: tax-advisor/SKILL.md
+    eval_file: evals/tax-advisor.jsonl
+    weight: 1.0
+    categories:
+      - tax-slabs
+      - deductions
+      - filing
+      - planning
+
+# ─── Scoring ─────────────────────────────────────────────────────────────────
+scoring:
+  method: llm-as-judge
+  scale: 0-100
+  pass_threshold: 80
+  delta_threshold: 10
+  regression_alert: true
+
+  # Baseline scores to detect regressions
+  baselines:
+    accountant: 85
+    tax-auditor: 82
+    statutory-auditor: 80
+    tax-advisor: 83
+
+# ─── Output ──────────────────────────────────────────────────────────────────
+output:
+  directory: evals/results
+  format: json
+  include_raw_responses: false
+  include_scoring_details: true
+  summary_file: evals/results/summary.json
+
+# ─── CI Integration ─────────────────────────────────────────────────────────
+ci:
+  fail_on_regression: true
+  fail_below_threshold: true
+  report_format: github-actions  # github-actions | markdown | json
+  artifacts:
+    - evals/results/summary.json
+    - evals/results/*.json
+
+# ─── Nepal-Specific Validation ────────────────────────────────────────────────
+validation:
+  fiscal_year:
+    format: YYYY-YYYY  # e.g., 2082-2083
+    bs_month_range: Baisakh-Chaitra
+    ad_equivalent: mid-April to mid-April
+  tax_rates:
+    vat_standard: 13
+    tds_services: 1.5
+    tds_rent: 10
+    tds_interest_resident: 5
+    tds_interest_non_resident: 15
+    corporate_tax_general: 25
+    corporate_tax_banking: 30
+    minimum_tax: 1
+  pan_format: "9 digits"
+  nfrs_version: "NFRS 2019"
+  nsa_convergence: "ISA-aligned"
+
+# ─── Data Sources ─────────────────────────────────────────────────────────────
+data:
+  tax_rates: data/tax-rates.json
+  fiscal_calendar: data/fiscal-calendar.json
+  chart_of_accounts: data/chart-of-accounts.json
+  mandatory_invoice_fields: data/mandatory-invoice-fields.json
+  invoice_template: data/invoice-template.json

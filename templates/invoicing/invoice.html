@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="ne">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tax Invoice — {{invoice_number}}</title>
+  <style>
+    body {
+      font-family: 'Noto Sans Devanagari', Arial, sans-serif;
+      font-size: 11px;
+      color: #222;
+      margin: 0;
+      padding: 20px;
+      background: #fff;
+    }
+
+    .invoice-box {
+      max-width: 800px;
+      margin: 0 auto;
+      border: 1px solid #333;
+      padding: 0;
+    }
+
+    .header {
+      background: #1a1a2e;
+      color: #fff;
+      padding: 15px 20px;
+      text-align: center;
+    }
+
+    .header h1 {
+      margin: 0;
+      font-size: 16px;
+      letter-spacing: 1px;
+    }
+
+    .header .subtitle {
+      font-size: 11px;
+      opacity: 0.8;
+      margin-top: 3px;
+    }
+
+    .parties {
+      display: flex;
+      border-bottom: 1px solid #333;
+    }
+
+    .parties .seller,
+    .parties .buyer {
+      flex: 1;
+      padding: 12px 15px;
+    }
+
+    .parties .seller {
+      border-right: 1px solid #333;
+    }
+
+    .parties h3 {
+      margin: 0 0 6px 0;
+      font-size: 10px;
+      text-transform: uppercase;
+      color: #666;
+      letter-spacing: 0.5px;
+    }
+
+    .parties p {
+      margin: 2px 0;
+      font-size: 11px;
+    }
+
+    .invoice-meta {
+      display: flex;
+      justify-content: space-between;
+      padding: 10px 15px;
+      border-bottom: 1px solid #333;
+      background: #f9f9f9;
+    }
+
+    .invoice-meta div {
+      font-size: 11px;
+    }
+
+    .invoice-meta strong {
+      color: #1a1a2e;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    table thead {
+      background: #1a1a2e;
+      color: #fff;
+    }
+
+    table th {
+      padding: 8px 10px;
+      text-align: left;
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    table th.right,
+    table td.right {
+      text-align: right;
+    }
+
+    table th.center,
+    table td.center {
+      text-align: center;
+    }
+
+    table td {
+      padding: 8px 10px;
+      border-bottom: 1px solid #e0e0e0;
+      font-size: 11px;
+    }
+
+    table tbody tr:nth-child(even) {
+      background: #fafafa;
+    }
+
+    .totals-section {
+      border-top: 2px solid #333;
+    }
+
+    .totals-row {
+      display: flex;
+      justify-content: flex-end;
+      padding: 6px 15px;
+    }
+
+    .totals-row .label {
+      width: 200px;
+      text-align: right;
+      padding-right: 15px;
+      font-size: 11px;
+    }
+
+    .totals-row .value {
+      width: 120px;
+      text-align: right;
+      font-size: 11px;
+    }
+
+    .totals-row.total {
+      background: #1a1a2e;
+      color: #fff;
+      font-weight: bold;
+      font-size: 12px;
+      padding: 10px 15px;
+    }
+
+    .footer-section {
+      padding: 15px 20px;
+      border-top: 1px solid #333;
+      font-size: 10px;
+      color: #666;
+    }
+
+    .footer-section .bank-details {
+      margin-bottom: 10px;
+    }
+
+    .footer-section .terms {
+      margin-top: 8px;
+      font-style: italic;
+    }
+
+    .signature-area {
+      display: flex;
+      justify-content: space-between;
+      padding: 30px 20px 15px;
+    }
+
+    .signature-box {
+      text-align: center;
+      width: 200px;
+    }
+
+    .signature-box .line {
+      border-top: 1px solid #333;
+      margin-bottom: 4px;
+      padding-top: 5px;
+    }
+
+    .signature-box .label {
+      font-size: 10px;
+      color: #666;
+    }
+
+    .legal-note {
+      text-align: center;
+      padding: 8px;
+      font-size: 9px;
+      color: #999;
+      border-top: 1px solid #e0e0e0;
+    }
+  </style>
+</head>
+<body>
+  <div class="invoice-box">
+    <!-- Header -->
+    <div class="header">
+      <h1>TAX INVOICE</h1>
+      <div class="subtitle">कर बिल (Tax Invoice as per VAT Act 2052, Section 16)</div>
+    </div>
+
+    <!-- Parties -->
+    <div class="parties">
+      <div class="seller">
+        <h3>Seller / विक्रेता</h3>
+        <p><strong>{{seller.name}}</strong></p>
+        <p>PAN: {{seller.pan}}</p>
+        <p>{{seller.address}}</p>
+      </div>
+      <div class="buyer">
+        <h3>Buyer / क्रेता</h3>
+        <p><strong>{{buyer.name}}</strong></p>
+        <p>PAN: {{buyer.pan}}</p>
+        <p>{{buyer.address}}</p>
+      </div>
+    </div>
+
+    <!-- Invoice Meta -->
+    <div class="invoice-meta">
+      <div>Invoice No: <strong>{{invoice_number}}</strong></div>
+      <div>Date (BS): <strong>{{date_bs}}</strong></div>
+      <div>Date (AD): <strong>{{date_ad}}</strong></div>
+    </div>
+
+    <!-- Items Table -->
+    <table>
+      <thead>
+        <tr>
+          <th class="center" style="width:40px">S.N.</th>
+          <th>Description of Goods/Services</th>
+          <th class="center" style="width:60px">Qty</th>
+          <th class="right" style="width:100px">Unit Price</th>
+          <th class="right" style="width:100px">Amount (NPR)</th>
+        </tr>
+      </thead>
+      <tbody>
+        {{#items}}
+        <tr>
+          <td class="center">{{@index}}</td>
+          <td>{{description}}</td>
+          <td class="center">{{quantity}}</td>
+          <td class="right">{{unit_price}}</td>
+          <td class="right">{{amount}}</td>
+        </tr>
+        {{/items}}
+      </tbody>
+    </table>
+
+    <!-- Totals -->
+    <div class="totals-section">
+      <div class="totals-row">
+        <div class="label">Subtotal (excl. VAT):</div>
+        <div class="value">{{subtotal}}</div>
+      </div>
+      <div class="totals-row">
+        <div class="label">VAT @ {{vat_rate}}%:</div>
+        <div class="value">{{vat_amount}}</div>
+      </div>
+      {{#tds_deducted}}
+      <div class="totals-row">
+        <div class="label">TDS Deducted:</div>
+        <div class="value">-{{tds_deducted}}</div>
+      </div>
+      {{/tds_deducted}}
+      <div class="totals-row total">
+        <div class="label">TOTAL AMOUNT:</div>
+        <div class="value">{{total}}</div>
+      </div>
+    </div>
+
+    <!-- Bank Details and Terms -->
+    <div class="footer-section">
+      <div class="bank-details">
+        <strong>Bank Details:</strong> {{bank_details.bank}} — A/C No: {{bank_details.account}}
+      </div>
+      <div class="terms">
+        Payment Terms: {{payment_terms}}
+      </div>
+    </div>
+
+    <!-- Signatures -->
+    <div class="signature-area">
+      <div class="signature-box">
+        <div class="line">Authorized Signatory</div>
+        <div class="label">Seller / विक्रेता</div>
+      </div>
+      <div class="signature-box">
+        <div class="line">Received By</div>
+        <div class="label">Buyer / क्रेता</div>
+      </div>
+    </div>
+
+    <!-- Legal Note -->
+    <div class="legal-note">
+      This is a computer-generated tax invoice issued in accordance with VAT Act 2052, Section 16.
+      <br>यो कर बिल भ्याट ऐन, २०५२ को धारा १६ अनुसार जारी गरिएको हो।
+    </div>
+  </div>
+</body>
+</html>

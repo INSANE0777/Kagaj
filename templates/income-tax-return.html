@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Income Tax Return - {{company.company_name_english}}</title>
+  <style>
+    body { font-family: Arial, sans-serif; max-width: 800px; margin: 0 auto; padding: 20px; font-size: 13px; }
+    h1 { text-align: center; font-size: 16px; }
+    h2 { font-size: 14px; border-bottom: 2px solid #333; padding-bottom: 4px; margin-top: 20px; }
+    table { width: 100%; border-collapse: collapse; margin: 10px 0; }
+    th, td { border: 1px solid #333; padding: 5px 8px; }
+    th { background: #f0f0f0; }
+    td.amount { text-align: right; font-family: monospace; }
+    .info-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 5px 20px; }
+    .info-grid dt { font-weight: bold; }
+    .total-row { font-weight: bold; background: #ffffcc; }
+    .signatures { margin-top: 40px; display: flex; justify-content: space-between; }
+    .sign-box { width: 200px; text-align: center; border-top: 1px solid #333; padding-top: 5px; }
+  </style>
+</head>
+<body>
+  <h1>आयकर रिटर्न (Income Tax Return)<br>अनुसूची - क (Company)</h1>
+
+  <h2>Company Details</h2>
+  <dl class="info-grid">
+    <dt>PAN</dt><dd>{{company.pan_number}}</dd>
+    <dt>Name (Nepali)</dt><dd>{{company.company_name_nepali}}</dd>
+    <dt>Name (English)</dt><dd>{{company.company_name_english}}</dd>
+    <dt>Registration No.</dt><dd>{{company.registration_number}}</dd>
+    <dt>Legal Form</dt><dd>{{company.legal_form}}</dd>
+    <dt>Industry</dt><dd>{{company.industry}}</dd>
+    <dt>Fiscal Year</dt><dd>{{company.fiscal_year.year_bs}}</dd>
+    <dt>IRD Office</dt><dd>{{company.ird_office}}</dd>
+  </dl>
+
+  <h2>Income Summary</h2>
+  <table>
+    <tr><th>Particulars</th><th>Amount (NPR)</th></tr>
+    <tr><td>Revenue from Operations</td><td class="amount">{{revenue.operations}}</td></tr>
+    <tr><td>Other Income</td><td class="amount">{{revenue.other}}</td></tr>
+    <tr class="total-row"><td>Total Income</td><td class="amount">{{revenue.total}}</td></tr>
+  </table>
+
+  <h2>Deductions</h2>
+  <table>
+    <tr><th>Particulars</th><th>Amount (NPR)</th></tr>
+    <tr><td>Cost of Goods Sold</td><td class="amount">{{deductions.cogs}}</td></tr>
+    <tr><td>Employee Costs</td><td class="amount">{{deductions.employee}}</td></tr>
+    <tr><td>Operating Expenses</td><td class="amount">{{deductions.operating}}</td></tr>
+    <tr><td>Depreciation (Tax rates)</td><td class="amount">{{deductions.depreciation}}</td></tr>
+    <tr class="total-row"><td>Total Deductions</td><td class="amount">{{deductions.total}}</td></tr>
+  </table>
+
+  <h2>Tax Computation</h2>
+  <table>
+    <tr><th>Particulars</th><th>Amount (NPR)</th></tr>
+    <tr><td>Taxable Income</td><td class="amount">{{tax.taxable_income}}</td></tr>
+    <tr><td>Tax Rate</td><td class="amount">{{tax.rate}}%</td></tr>
+    <tr><td>Tax Liability</td><td class="amount">{{tax.liability}}</td></tr>
+    <tr><td>Less: Advance Tax Paid</td><td class="amount">{{tax.advance_paid}}</td></tr>
+    <tr><td>Less: TDS Deducted</td><td class="amount">{{tax.tds_deducted}}</td></tr>
+    <tr class="total-row"><td>Net Tax {{net_type}}</td><td class="amount">{{tax.net}}</td></tr>
+  </table>
+
+  <div class="signatures">
+    <div class="sign-box">Prepared by<br>Name: ________<br>Date: ________</div>
+    <div class="sign-box">Authorized Director<br>Name: ________<br>Date: ________</div>
+  </div>
+</body>
+</html>

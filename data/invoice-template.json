@@ -1,0 +1,33 @@
+{
+  "invoice_number": "INV-2082-001",
+  "date_bs": "2082-02-15",
+  "date_ad": "2025-11-01",
+  "seller": {
+    "name": "",
+    "pan": "",
+    "address": ""
+  },
+  "buyer": {
+    "name": "",
+    "pan": "",
+    "address": ""
+  },
+  "items": [
+    {
+      "description": "",
+      "quantity": 1,
+      "unit_price": 0,
+      "amount": 0
+    }
+  ],
+  "subtotal": 0,
+  "vat_rate": 13,
+  "vat_amount": 0,
+  "tds_deducted": 0,
+  "total": 0,
+  "payment_terms": "net_30",
+  "bank_details": {
+    "bank": "",
+    "account": ""
+  }
+}

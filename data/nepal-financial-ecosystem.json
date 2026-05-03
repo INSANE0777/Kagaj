@@ -1,0 +1,426 @@
+{
+  "version": "1.0.0",
+  "last_updated": "2026-05-03",
+  "source": "NRB, SEBON, Beema Samiti, ICAN, SSF, EPF official sources",
+  "description": "Complete Nepal financial institution registry with document formats, regulatory bodies, and operational details",
+
+  "regulators": {
+    "nrb": {
+      "name": "Nepal Rastra Bank",
+      "name_nepali": "नेपाल राष्ट्र बैंक",
+      "role": "Central bank, regulates all BFIs (Banks and Financial Institutions)",
+      "url": "https://www.nrb.org.np",
+      "classifications": {
+        "A": "Commercial Banks (minimum capital: NPR 8 Arba)",
+        "B": "Development Banks (minimum capital: NPR 2.5 Arba for national level)",
+        "C": "Finance Companies (minimum capital: NPR 80 Crore)",
+        "D": "Microfinance Institutions (wholesale and retail)"
+      }
+    },
+    "ird": {
+      "name": "Inland Revenue Department",
+      "name_nepali": "आन्तरिक राजस्व विभाग",
+      "role": "Tax administration, PAN, VAT, Income Tax, TDS, Excise",
+      "url": "https://www.ird.gov.np",
+      "offices": ["Large Taxpayer Office", "Medium Taxpayer Office", "Small Taxpayer Office", "85 offices nationwide"]
+    },
+    "ican": {
+      "name": "Institute of Chartered Accountants of Nepal",
+      "name_nepali": "नेपाल चार्टर्ड एकाउन्टेन्ट संस्था",
+      "role": "CA profession, NFRS/NAS standards, audit standards (NSA/NEP)",
+      "url": "https://www.ican.org.np"
+    },
+    "sebon": {
+      "name": "Securities Board of Nepal",
+      "name_nepali": "नेपाल प्रतिभूति बोर्ड",
+      "role": "Capital market regulation, IPO/FPO approval, broker licensing",
+      "url": "https://www.sebon.gov.np"
+    },
+    "beema_samiti": {
+      "name": "Nepal Insurance Authority",
+      "name_nepali": "नेपाल बीमा प्राधिकरण",
+      "role": "Insurance company regulation, licensing",
+      "url": "https://www.nia.gov.np"
+    },
+    "ssf_board": {
+      "name": "Social Security Fund Board",
+      "name_nepali": "सामाजिक सुरक्षा कोष बोर्ड",
+      "role": "Mandatory social security for private sector employees",
+      "url": "https://www.ssf.gov.np"
+    },
+    "ocr": {
+      "name": "Office of the Company Registrar",
+      "name_nepali": "कम्पनी रजिस्ट्रार कार्यालय",
+      "role": "Company registration, annual returns, share transfers",
+      "url": "https://www.ocr.gov.np"
+    },
+    "malpot": {
+      "name": "Department of Land Management and Archive",
+      "name_nepali": "मालपोत कार्यालय",
+      "role": "Land registration, property transfer, land revenue",
+      "url": "https://www.dolma.gov.np"
+    }
+  },
+
+  "class_a_commercial_banks": [
+    {"name": "Nepal Bank Limited", "short": "NBL", "type": "government", "head_office": "Kathmandu", "established": 1937, "branches": 157},
+    {"name": "Rastriya Banijya Bank Limited", "short": "RBB", "type": "government", "head_office": "Kathmandu", "established": 1966, "branches": 285},
+    {"name": "Nabil Bank Limited", "short": "NABIL", "type": "private", "head_office": "Kathmandu", "established": 1984, "branches": 100},
+    {"name": "Nepal Investment Mega Bank Limited", "short": "NIMB", "type": "private", "head_office": "Kathmandu", "established": 1986, "branches": 264},
+    {"name": "Standard Chartered Bank Nepal Limited", "short": "SCBNL", "type": "foreign", "head_office": "Kathmandu", "established": 1987, "branches": 16},
+    {"name": "Himalayan Bank Limited", "short": "HBL", "type": "private", "head_office": "Kathmandu", "established": 1993, "branches": 79},
+    {"name": "Nepal SBI Bank Limited", "short": "NSBI", "type": "joint_venture", "head_office": "Kathmandu", "established": 1993, "branches": 88},
+    {"name": "Everest Bank Limited", "short": "EBL", "type": "private", "head_office": "Kathmandu", "established": 1994, "branches": 122},
+    {"name": "Kumari Bank Limited", "short": "KBL", "type": "private", "head_office": "Kathmandu", "established": 2001, "branches": 100},
+    {"name": "Laxmi Sunrise Bank Limited", "short": "LSL", "type": "private", "head_office": "Kathmandu", "established": 2004, "branches": 200},
+    {"name": "NIC Asia Bank Limited", "short": "NICA", "type": "private", "head_office": "Kathmandu", "established": 2013, "branches": 358},
+    {"name": "Mega Bank Nepal Limited", "short": "MEGA", "type": "private", "head_office": "Kathmandu", "established": 2010, "branches": 200},
+    {"name": "Agriculture Development Bank Limited", "short": "ADBL", "type": "government", "head_office": "Kathmandu", "established": 1968, "branches": 213},
+    {"name": "Global IME Bank Limited", "short": "GIBL", "type": "private", "head_office": "Kathmandu", "established": 2007, "branches": 358},
+    {"name": "Citizens Bank International Limited", "short": "CZBIL", "type": "private", "head_office": "Kathmandu", "established": 2007, "branches": 100},
+    {"name": "Prime Commercial Bank Limited", "short": "PCBL", "type": "private", "head_office": "Kathmandu", "established": 2007, "branches": 100},
+    {"name": "Sanima Bank Limited", "short": "SANIMA", "type": "private", "head_office": "Kathmandu", "established": 2004, "branches": 100},
+    {"name": "Machhapuchchhre Bank Limited", "short": "MBL", "type": "private", "head_office": "Pokhara", "established": 2000, "branches": 100},
+    {"name": "NMB Bank Limited", "short": "NMB", "type": "private", "head_office": "Kathmandu", "established": 2008, "branches": 200},
+    {"name": "Prabhu Bank Limited", "short": "PRABHU", "type": "private", "head_office": "Kathmandu", "established": 2005, "branches": 100}
+  ],
+
+  "class_b_development_banks": [
+    {"name": "Gandaki Bikas Bank Limited", "head_office": "Pokhara", "area": "national"},
+    {"name": "Lumbini Bikas Bank Limited", "head_office": "Butwal", "area": "national"},
+    {"name": "Jyoti Bikas Bank Limited", "head_office": "Biratnagar", "area": "national"},
+    {"name": "Shangrila Development Bank Limited", "head_office": "Kathmandu", "area": "national"},
+    {"name": "Narayani Development Bank Limited", "head_office": "Birgunj", "area": "regional"},
+    {"name": "Kamana Sewa Bikas Bank Limited", "head_office": "Pokhara", "area": "national"},
+    {"name": "Green Development Bank Limited", "head_office": "Pokhara", "area": "regional"},
+    {"name": "Saptakoshi Development Bank Limited", "head_office": "Biratnagar", "area": "regional"},
+    {"name": "Miteri Development Bank Limited", "head_office": "Dharan", "area": "regional"},
+    {"name": "Corporate Development Bank Limited", "head_office": "Kathmandu", "area": "national"}
+  ],
+
+  "class_c_finance_companies": [
+    {"name": "Nepal Finance Limited", "head_office": "Kathmandu"},
+    {"name": "Goodwill Finance Limited", "head_office": "Kathmandu"},
+    {"name": "ICFC Finance Limited", "head_office": "Kathmandu"},
+    {"name": "Reliance Finance Limited", "head_office": "Kathmandu"},
+    {"name": "Pokhara Finance Limited", "head_office": "Pokhara"},
+    {"name": "Samriddhi Finance Company Limited", "head_office": "Kathmandu"},
+    {"name": "Janaki Finance Company Limited", "head_office": "Janakpur"},
+    {"name": "Gurkhas Finance Limited", "head_office": "Kathmandu"}
+  ],
+
+  "class_d_microfinance": [
+    {"name": "Nirdhan Utthan Laghubitta Bittiya Sanstha Limited", "type": "retail", "head_office": "Kathmandu"},
+    {"name": "Chhimek Laghubitta Bittiya Sanstha Limited", "type": "retail", "head_office": "Kathmandu"},
+    {"name": "Deprosc Laghubitta Bittiya Sanstha Limited", "type": "retail", "head_office": "Kathmandu"},
+    {"name": "Swabalamban Laghubitta Bittiya Sanstha Limited", "type": "retail", "head_office": "Kathmandu"},
+    {"name": "Sana Kisan Bikas Laghubitta Bittiya Sanstha Limited", "type": "wholesale", "head_office": "Kathmandu"},
+    {"name": "Nepal Agro Laghubitta Bittiya Sanstha Limited", "type": "retail", "head_office": "Kathmandu"},
+    {"name": "National Microfinance Laghubitta Bittiya Sanstha Limited", "type": "retail", "head_office": "Kathmandu"},
+    {"name": "Gramin Laghubitta Bittiya Sanstha Limited", "type": "retail", "head_office": "Kathmandu"}
+  ],
+
+  "insurance_companies": {
+    "life": [
+      {"name": "Rastriya Jeevan Beema Company Limited", "type": "government", "head_office": "Kathmandu"},
+      {"name": "National Life Insurance Company Limited", "type": "private", "head_office": "Kathmandu"},
+      {"name": "Nepal Life Insurance Company Limited", "type": "private", "head_office": "Kathmandu"},
+      {"name": "MetLife Nepal (branch)", "type": "foreign", "head_office": "Kathmandu"},
+      {"name": "Life Insurance Corporation Nepal", "type": "joint_venture", "head_office": "Kathmandu"},
+      {"name": "Sun Nepal Life Insurance Company Limited", "type": "private", "head_office": "Kathmandu"},
+      {"name": "Reliable Nepal Life Insurance Company Limited", "type": "private", "head_office": "Kathmandu"},
+      {"name": "Sanima Reliance Life Insurance Company Limited", "type": "private", "head_office": "Kathmandu"},
+      {"name": "Citizen Life Insurance Company Limited", "type": "private", "head_office": "Kathmandu"},
+      {"name": "Prabhu Mahalaxmi Life Insurance Company Limited", "type": "private", "head_office": "Kathmandu"}
+    ],
+    "non_life": [
+      {"name": "Rastriya Beema Company Limited", "type": "government", "head_office": "Kathmandu"},
+      {"name": "Nepal Insurance Company Limited", "type": "private", "head_office": "Kathmandu"},
+      {"name": "National Insurance Company Limited", "type": "private", "head_office": "Kathmandu"},
+      {"name": "Himalayan General Insurance Limited", "type": "private", "head_office": "Kathmandu"},
+      {"name": "Sagarmatha Insurance Company Limited", "type": "private", "head_office": "Kathmandu"},
+      {"name": "Neco Insurance Company Limited", "type": "private", "head_office": "Kathmandu"},
+      {"name": "Prudential Insurance Company Limited", "type": "private", "head_office": "Kathmandu"},
+      {"name": "Lumbini General Insurance Company Limited", "type": "private", "head_office": "Kathmandu"},
+      {"name": "United Insurance Company Nepal Limited", "type": "private", "head_office": "Kathmandu"},
+      {"name": "Premier Insurance Company Nepal Limited", "type": "private", "head_office": "Kathmandu"}
+    ],
+    "reinsurance": [
+      {"name": "Nepal Reinsurance Company Limited", "type": "government", "head_office": "Kathmandu"}
+    ]
+  },
+
+  "capital_market": {
+    "nepse": {
+      "name": "Nepal Stock Exchange Limited",
+      "short": "NEPSE",
+      "location": "Kathmandu",
+      "trading_hours": "11:00 AM - 3:00 PM (Sunday-Thursday)",
+      "settlement_cycle": "T+2",
+      "listed_companies": 229,
+      "sectors": ["Commercial Banks (26)", "Development Banks (45)", "Finance (14)", "Insurance (17)", "Hydropower", "Manufacturing", "Microfinance", "Hotels", "Trading", "Investment", "Others"],
+      "indices": ["NEPSE Index", "Sensitive Index", "Float Index", "Banking Sub-index", "Insurance Sub-index", "Hydropower Sub-index", "Finance Sub-index", "Hotel Sub-index", "Manufacturing Sub-index", "Trading Sub-index", "Microfinance Sub-index", "Investment Sub-index", "Others Sub-index"]
+    },
+    "cdsc": {
+      "name": "CDS and Clearing Limited",
+      "short": "CDSC",
+      "role": "Central depository, demat account management, settlement",
+      "url": "https://www.cdsc.com.np",
+      "demat_account": "BO ID (16-digit Beneficiary Owner ID)",
+      "platform": "Mero Share (online demat management)"
+    },
+    "sebon": {
+      "name": "Securities Board of Nepal",
+      "role": "Capital market regulator",
+      "url": "https://www.sebon.gov.np",
+      "broker_licensing": "SEBON-licensed brokers only"
+    },
+    "brokers": {
+      "total_licensed": 54,
+      "broker_number_range": "1-54",
+      "example_brokers": [
+        {"number": 1, "name": "Kumari Securities Pvt Ltd"},
+        {"number": 3, "name": "Arun Securities Pvt Ltd"},
+        {"number": 7, "name": "Secured Securities Pvt Ltd"},
+        {"number": 10, "name": "Pragyan Securities Pvt Ltd"},
+        {"number": 17, "name": "Nepal Investment Securities"},
+        {"number": 42, "name": "ABC Securities Pvt Ltd"}
+      ],
+      "charges": {
+        "broker_commission": "0.36% of transaction value",
+        "sebon_fee": "0.015%",
+        "dp_charge": "NPR 25 per transaction",
+        "capital_gains_tax": "5% for listed shares held >365 days, 7.5% for ≤365 days",
+        "source": "SEBON regulations"
+      }
+    },
+    "trading_process": [
+      "1. Open bank account at any BFI",
+      "2. Open Demat account at CDSC through a DP (Depository Participant)",
+      "3. Choose SEBON-licensed broker, get TMS (Trading Management System) login",
+      "4. Fund broker account",
+      "5. Place buy/sell orders through TMS (online or phone)",
+      "6. T+2 settlement: shares delivered via CDSC, money via broker",
+      "7. Broker deducts CGT at source on sales",
+      "8. Monthly/annual TDS reconciliation required"
+    ]
+  },
+
+  "government_financial_institutions": {
+    "epf": {
+      "name": "Employee Provident Fund",
+      "name_nepali": "कर्मचारी संचय कोष",
+      "short": "EPF",
+      "url": "https://www.epf.org.np",
+      "employee_rate_pct": 10,
+      "employer_rate_pct": 10,
+      "total_rate_pct": 20,
+      "interest_rate_pct": 4.25,
+      "calculated_on": "basic salary",
+      "eligibility": "Government and some private sector employees",
+      "withdrawal": "On retirement or resignation",
+      "tax_benefit": "Contribution deductible (lower of 1/3 of income, Rs 500,000, or actual)",
+      "documents": ["EPF contribution statement", "EPF withdrawal form", "EPF transfer form"]
+    },
+    "ssf": {
+      "name": "Social Security Fund",
+      "name_nepali": "सामाजिक सुरक्षा कोष",
+      "short": "SSF",
+      "url": "https://www.ssf.gov.np",
+      "employee_rate_pct": 11,
+      "employer_rate_pct": 20,
+      "total_rate_pct": 31,
+      "calculated_on": "basic salary",
+      "mandatory": true,
+      "mandatory_since": "2019-05-22",
+      "applicable_to": "All private-sector employers, public enterprises, NGOs, INGOs",
+      "exempt_entities": ["Nepal Army", "Nepal Police", "Armed Police Force", "Government civil servants"],
+      "schemes": {
+        "medical_health_maternity": {"rate_pct": 1.0, "employee": 0, "employer": 1.0},
+        "accident_disability": {"rate_pct": 1.4, "employee": 0, "employer": 1.4},
+        "dependent_family_protection": {"rate_pct": 0.27, "employee": 0, "employer": 0.27},
+        "old_age_pension": {"rate_pct": 17.33, "employee": 11, "employer": 6.33},
+        "gratuity_retirement": {"rate_pct": 10, "employee": 0, "employer": 10}
+      },
+      "deposit_deadline": "15th of each Nepali month",
+      "portal": "SSF portal — upload bank voucher after deposit",
+      "withdrawal": {
+        "gratuity_retirement": "On resignation/termination (28.33% pool)",
+        "old_age_pension": "After age 60 (cannot withdraw as lump sum if enrolled after July 2021)"
+      },
+      "tax_benefit": "SSF contributors exempt from 1% Social Security Tax on first slab. Contribution deductible.",
+      "documents": ["SSF contribution statement", "SSF employer registration", "SSF employee registration", "SSF withdrawal claim"]
+    },
+    "cit": {
+      "name": "Citizen Investment Trust",
+      "name_nepali": "नागरिक लगानी कोष",
+      "short": "CIT",
+      "url": "https://www.citnepal.org.np",
+      "role": "Investment fund, retirement savings, mutual fund management",
+      "schemes": ["Mutual Fund", "Growth Fund", "Pension Fund", "Fixed Income Fund", "Term Life Insurance Fund"],
+      "tax_benefit": "Contributions deductible (lower of 1/3 of income, Rs 500,000, or actual — combined with EPF/SSF)",
+      "eligibility": "Government employees, public enterprise employees"
+    }
+  },
+
+  "bank_statement_formats": {
+    "nabil_bank": {
+      "format": "CSV/Excel",
+      "columns": ["Date", "Description", "Cheque/Ref", "Debit", "Credit", "Balance"],
+      "date_format": "YYYY-MM-DD",
+      "description_keywords": {
+        "salary": ["SALARY TRANSFER", "SALARY CREDIT"],
+        "vat_payment": ["VAT PAYMENT", "VAT IRD"],
+        "tds_deposit": ["TDS", "SOURCE TAX"],
+        "ssf_deposit": ["SSF", "SOCIAL SECURITY"],
+        "rent": ["RENT PAYMENT"],
+        "interest_credit": ["INTEREST CREDIT", "FD INTEREST"],
+        "dividend": ["DIVIDEND"],
+        "neft": ["NEFT FROM", "NEFT TO"],
+        "connectips": ["CONNECTIPS"],
+        "rtgs": ["RTGS"]
+      },
+      "internet_banking": "Nabil Smart Banking — downloads as CSV or PDF"
+    },
+    "nic_asia": {
+      "format": "CSV/PDF",
+      "columns": ["Date", "Description", "Debit", "Credit", "Balance"],
+      "date_format": "YYYY-MM-DD",
+      "internet_banking": "NIC Asia Smart Banking — downloads as CSV or PDF"
+    },
+    "global_ime": {
+      "format": "PDF/CSV",
+      "columns": ["Transaction Date", "Value Date", "Description", "Debit", "Credit", "Balance"],
+      "date_format": "YYYY-MM-DD",
+      "note": "Has extra 'Value Date' column",
+      "internet_banking": "Global IME Smart Banking — PDF or CSV download"
+    },
+    "everest_bank": {
+      "format": "CSV/PDF",
+      "columns": ["Date", "Particulars", "Cheque No", "Debit", "Credit", "Balance"],
+      "date_format": "YYYY-MM-DD",
+      "internet_banking": "Everest Bank Internet Banking"
+    },
+    "himalayan_bank": {
+      "format": "PDF",
+      "columns": ["Date", "Description", "Debit", "Credit", "Balance"],
+      "date_format": "YYYY-MM-DD"
+    },
+    "kumari_bank": {
+      "format": "PDF/CSV",
+      "columns": ["Date", "Description", "Reference", "Debit", "Credit", "Balance"],
+      "date_format": "YYYY-MM-DD"
+    },
+    "nmb_bank": {
+      "format": "PDF",
+      "columns": ["Date", "Description", "Debit", "Credit", "Balance"],
+      "date_format": "YYYY-MM-DD"
+    },
+    "laxmi_sunrise": {
+      "format": "PDF/CSV",
+      "columns": ["Date", "Description", "Debit", "Credit", "Balance"],
+      "date_format": "YYYY-MM-DD"
+    },
+    "sanima_bank": {
+      "format": "PDF",
+      "columns": ["Date", "Description", "Debit", "Credit", "Balance"],
+      "date_format": "YYYY-MM-DD"
+    },
+    "prime_commercial": {
+      "format": "PDF",
+      "columns": ["Date", "Description", "Cheque", "Debit", "Credit", "Balance"],
+      "date_format": "YYYY-MM-DD"
+    },
+    "nepal_bank": {
+      "format": "PDF",
+      "columns": ["Date", "Description", "Debit", "Credit", "Balance"],
+      "date_format": "YYYY-MM-DD"
+    },
+    "rastriya_banijya": {
+      "format": "PDF",
+      "columns": ["Date", "Particulars", "Cheque", "Debit", "Credit", "Balance"],
+      "date_format": "YYYY-MM-DD"
+    },
+    "common_payment_methods": {
+      "connectips": "Interbank transfer system — same-day settlement",
+      "neft": "National Electronic Fund Transfer — batch settlement",
+      "rtgs": "Real Time Gross Settlement — for large amounts (NPR 200K+)",
+      "ips": "Interbank Payment System",
+      "fonepay": "Mobile payment network",
+      "esewa": "Digital wallet (F1 Soft)",
+      "khalti": "Digital wallet",
+      "ime_pay": "Remittance and payment"
+    }
+  },
+
+  "ird_forms": {
+    "pan_registration": {"form": "PAN Registration Form", "nepali": "स्थायी लेखा नम्पर दर्ता"},
+    "vat_registration": {"form": "VAT Registration Form", "nepali": "मूल्य अभिवृद्धि कर दर्ता"},
+    "income_tax_return_individual": {"form": "Form 50-54", "nepali": "आयकर रिटर्न (व्यक्तिगत)"},
+    "income_tax_return_company": {"form": "Company Tax Return", "nepali": "आयकर रिटर्न (कम्पनी)"},
+    "vat_return": {"form": "Monthly VAT Return", "nepali": "मासिक VAT प्रतिवेदन"},
+    "tds_return": {"form": "TDS Return (ETDS)", "nepali": "स्रोत कर प्रतिवेदन"},
+    "advance_tax": {"form": "Advance Tax Payment", "nepali": "अग्रिम कर भुक्तानी"},
+    "challan": {"form": "Tax Payment Challan", "nepali": "कर भुक्तानी चलानी"}
+  },
+
+  "ird_efiling": {
+    "portal": "https://ird.gov.np",
+    "login": "PAN number + password (issued by IRD)",
+    "supported_filings": ["Income Tax Return", "VAT Return", "TDS Return (ETDS)", "Advance Tax Payment"],
+    "payment_methods": ["ConnectIPS", "Designated banks", "Direct to IRD"],
+    "nagarik_app": "PAN registration and basic tax services available via Nepal government Nagarik App"
+  },
+
+  "payment_ecosystem": {
+    "digital_wallets": ["eSewa", "Khalti", "IME Pay", "Prabhu Pay", "Moru", "Nepal Pay"],
+    "payment_gateways": ["eSewa", "Khalti", "NepalPay", "Fonepay", "ConnectIPS"],
+    "mobile_banking": "All 20 commercial banks offer mobile banking apps",
+    "internet_banking": "All commercial banks offer internet banking for statement download"
+  },
+
+  "document_types_in_nepal": {
+    "bank_statement": {
+      "sources": ["Internet banking download (CSV/PDF)", "Branch request (PDF)", "Mobile banking export"],
+      "common_columns": "Date, Description, Debit, Credit, Balance",
+      "languages": "English (most banks), some Nepali headers"
+    },
+    "vat_challan": {
+      "source": "IRD portal or bank counter",
+      "contains": "PAN, tax type, period, amount, payment reference",
+      "language": "Bilingual (Nepali + English)"
+    },
+    "tds_certificate": {
+      "source": "Employer issues to employee",
+      "contains": "Employer PAN, employee PAN, salary details, TDS deducted, period",
+      "language": "English with Nepali header",
+      "form_reference": "Form 52 equivalent"
+    },
+    "salary_slip": {
+      "source": "Employer payroll system",
+      "contains": "Basic salary, allowances, SSF/EPF deduction, TDS, net salary",
+      "language": "English"
+    },
+    "nepse_broker_note": {
+      "source": "SEBON-licensed broker (TMS system)",
+      "contains": "Script name, quantity, rate, broker commission, SEBON fee, DP charge, CGT",
+      "language": "English",
+      "settlement": "T+2"
+    },
+    "insurance_receipt": {
+      "source": "Insurance company",
+      "contains": "Policy number, premium amount, policy type, payment date",
+      "language": "English"
+    },
+    "vat_invoice": {
+      "source": "Any VAT-registered business",
+      "mandatory_fields": ["PAN (seller)", "Invoice number", "Date", "Buyer name", "Item description", "Quantity", "Rate", "Amount", "VAT rate", "VAT amount", "Total"],
+      "language": "Nepali or English"
+    },
+    "land_revenue_receipt": {
+      "source": "Malpot office (Land Revenue Office)",
+      "contains": "Property details, buyer/seller, registration fee, stamp duty",
+      "language": "Nepali with some English"
+    }
+  }
+}

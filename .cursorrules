@@ -1,0 +1,68 @@
+# Kagaj (कागज) — Nepal Accounting & Tax Skills for Cursor
+
+When the user asks about Nepali accounting, tax, VAT, TDS, PAN, NFRS, SSF, EPF, or any compliance topic:
+
+## Skills (read the relevant SKILL.md)
+
+| Skill | When to use |
+|-------|------------|
+| `accountant/SKILL.md` | Bookkeeping, VAT, TDS, depreciation, annual closing, financial statements |
+| `tax-auditor/SKILL.md` | IRD audit simulation, compliance checks, penalty estimation |
+| `statutory-auditor/SKILL.md` | Statutory audit under NCA Act 2053, NFRS compliance, audit opinion |
+| `tax-advisor/SKILL.md` | Personal income tax, capital gains, rental income, NEPSE trades |
+
+## Reference Data
+
+- `data/tax-rates.json` — All current FY 2082/83 tax rates (verified against Finance Act 2082)
+- `data/chart-of-accounts.json` — 283 NFRS accounts
+- `data/fiscal-calendar.json` — Nepali fiscal year deadlines
+- `data/nepal-financial-ecosystem.json` — All 20 commercial banks, 10 development banks, insurance, NEPSE brokers, regulators
+
+## Calculator (use instead of mental math)
+
+```bash
+node scripts/calc.js income-tax --income <amount> --status individual|couple
+node scripts/calc.js corporate-tax --profit <amount> --rate <rate>
+node scripts/calc.js vat --output <amount> --input <amount>
+node scripts/calc.js tds --amount <amount> --category rent|consultancy-vat|consultancy-no-vat|construction|supply|interest-person|interest-entity|dividend|windfall
+node scripts/calc.js depreciation --value <amount> --rate <percent> --years N --wdv
+node scripts/calc.js capital-gains --cost <amount> --sale <amount> --type listed|unlisted|property --days-held N
+node scripts/calc.js ssf --basic-salary <amount>
+node scripts/calc.js epf --basic-salary <amount>
+node scripts/calc.js penalty --type late-filing|late-payment|late-vat-filing --amount <amount> --days N
+node scripts/calc.js stamp-duty --amount <amount> --location metro|submetro|municipality|rural
+```
+
+## Document Processing
+
+- PDF bank statements: Read tool → extract transactions → categorize
+- PDF challans/TDS certificates: Read tool → extract data
+- Receipt images (JPG/PNG): Read tool (vision) → extract vendor, items, VAT
+- CSV bank statements: `node integrations/bank-statement.js <file> --bank auto`
+- eSewa/Khalti exports: `node integrations/digital-wallet.js <file> --wallet auto`
+
+## Key Rules (FY 2082/83)
+
+- Fiscal year: Shrawan 1 to Ashar end (mid-July to mid-July)
+- VAT: 13%, threshold NPR 50L (goods) / NPR 20L (services)
+- TDS consultancy: 1.5% with VAT invoice / 15% without
+- Corporate tax: 25% general, 30% banks/telecom/tobacco, 20% export/SEZ
+- SSF: 11% employee + 20% employer = 31% (mandatory private sector)
+- EPF: 10% + 10% = 20%
+- Depreciation: WDV (reducing balance) per Schedule 2, ITA 2058
+- Capital gains: Listed shares 5%/7.5% (365-day split), unlisted flat 10%/15%
+- Life insurance deduction: up to NPR 40,000
+- Non-resident: flat 25% on Nepal-source income
+
+## Auto-categorize Document Transactions
+
+When processing bank statements, categorize transactions:
+- Salary → 7210 (Salaries and Wages)
+- SSF deposit → 7230 (Provident Fund)
+- Rent → 7310 (Rent Expense)
+- VAT payment → 5310 (VAT Payable)
+- TDS deposit → 5320 (TDS Payable)
+- Electricity → 7320 (Utilities)
+- Interest income → 8110 (Interest Income)
+- Dividend → 8120 (Dividend Income)
+- NEFT from client → 6200 (Service Revenue) + 5310 (Output VAT)
