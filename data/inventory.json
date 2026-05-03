@@ -1,0 +1,120 @@
+{
+  "items": [
+    {
+      "sku": "LAPTOP-001",
+      "name": "Dell Laptop Inspiron 15",
+      "category": "IT Equipment",
+      "unit": "piece",
+      "lots": [
+        {
+          "date": "2025-07-20",
+          "quantity": 10,
+          "cost_per_unit": 8500000,
+          "remaining": 4
+        },
+        {
+          "date": "2025-09-15",
+          "quantity": 5,
+          "cost_per_unit": 8200000,
+          "remaining": 5
+        },
+        {
+          "date": "2025-07-20",
+          "quantity": 10,
+          "cost_per_unit": 8500000,
+          "remaining": 10
+        },
+        {
+          "date": "2025-09-15",
+          "quantity": 5,
+          "cost_per_unit": 8200000,
+          "remaining": 5
+        }
+      ],
+      "total_quantity": 24,
+      "total_value": 201000000,
+      "average_cost": 8375000
+    },
+    {
+      "sku": "PAPER-A4",
+      "name": "A4 Paper Ream",
+      "category": "Office Supplies",
+      "unit": "piece",
+      "lots": [
+        {
+          "date": "2025-08-01",
+          "quantity": 50,
+          "cost_per_unit": 45000,
+          "remaining": 50
+        }
+      ],
+      "total_quantity": 50,
+      "total_value": 2250000,
+      "average_cost": 45000
+    }
+  ],
+  "movements": [
+    {
+      "date": "2025-07-20",
+      "sku": "LAPTOP-001",
+      "type": "purchase",
+      "quantity": 10,
+      "cost_per_unit": 8500000,
+      "total": 85000000
+    },
+    {
+      "date": "2025-09-15",
+      "sku": "LAPTOP-001",
+      "type": "purchase",
+      "quantity": 5,
+      "cost_per_unit": 8200000,
+      "total": 41000000
+    },
+    {
+      "date": "2025-10-01",
+      "sku": "LAPTOP-001",
+      "type": "sale",
+      "quantity": 3,
+      "cost_per_unit": 8500000,
+      "sale_price": 9500000,
+      "total": 28500000,
+      "cogs": 25500000,
+      "profit": 3000000
+    },
+    {
+      "date": "2025-07-20",
+      "sku": "LAPTOP-001",
+      "type": "purchase",
+      "quantity": 10,
+      "cost_per_unit": 8500000,
+      "total": 85000000
+    },
+    {
+      "date": "2025-09-15",
+      "sku": "LAPTOP-001",
+      "type": "purchase",
+      "quantity": 5,
+      "cost_per_unit": 8200000,
+      "total": 41000000
+    },
+    {
+      "date": "2025-08-01",
+      "sku": "PAPER-A4",
+      "type": "purchase",
+      "quantity": 50,
+      "cost_per_unit": 45000,
+      "total": 2250000
+    },
+    {
+      "date": "2025-10-01",
+      "sku": "LAPTOP-001",
+      "type": "sale",
+      "quantity": 3,
+      "cost_per_unit": 9500000,
+      "sale_price": 9500000,
+      "total": 28500000,
+      "cogs": 25500000,
+      "profit": 3000000
+    }
+  ]
+}

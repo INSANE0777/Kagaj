@@ -1,0 +1,161 @@
+{
+  "assets": [
+    {
+      "id": "FA-001",
+      "name": "Toyota Cross Hybrid",
+      "category": "vehicles",
+      "acquisition_date": "2025-12-05",
+      "acquisition_cost": 485000000,
+      "salvage_value": 0,
+      "accumulated_depreciation": 134587500,
+      "wdv": 350412500,
+      "tax_rate": 15,
+      "nfrs_rate": null,
+      "nfrs_useful_life_years": 8,
+      "status": "active",
+      "location": "Kathmandu Office",
+      "depreciation_entries": [
+        {
+          "date": "2026-04-30",
+          "depreciation": 72750000,
+          "accumulated": 72750000,
+          "wdv": 412250000
+        },
+        {
+          "date": "2026-04-30",
+          "depreciation": 61837500,
+          "accumulated": 134587500,
+          "wdv": 350412500
+        }
+      ]
+    },
+    {
+      "id": "FA-002",
+      "name": "Dell Servers",
+      "category": "computer_it",
+      "acquisition_date": "2025-11-10",
+      "acquisition_cost": 150000000,
+      "salvage_value": 0,
+      "accumulated_depreciation": 83326667,
+      "wdv": 66673333,
+      "tax_rate": 33.33,
+      "nfrs_rate": null,
+      "nfrs_useful_life_years": 3,
+      "status": "active",
+      "location": "",
+      "depreciation_entries": [
+        {
+          "date": "2026-04-30",
+          "depreciation": 49995000,
+          "accumulated": 49995000,
+          "wdv": 100005000
+        },
+        {
+          "date": "2026-04-30",
+          "depreciation": 33331667,
+          "accumulated": 83326667,
+          "wdv": 66673333
+        }
+      ]
+    },
+    {
+      "id": "FA-003",
+      "name": "Office Building",
+      "category": "building_permanent",
+      "acquisition_date": "2025-06-15",
+      "acquisition_cost": 1000000000,
+      "salvage_value": 0,
+      "accumulated_depreciation": 97500000,
+      "wdv": 902500000,
+      "tax_rate": 5,
+      "nfrs_rate": null,
+      "nfrs_useful_life_years": 20,
+      "status": "active",
+      "location": "",
+      "depreciation_entries": [
+        {
+          "date": "2026-04-30",
+          "depreciation": 50000000,
+          "accumulated": 50000000,
+          "wdv": 950000000
+        },
+        {
+          "date": "2026-04-30",
+          "depreciation": 47500000,
+          "accumulated": 97500000,
+          "wdv": 902500000
+        }
+      ]
+    },
+    {
+      "id": "FA-004",
+      "name": "Toyota Cross Hybrid",
+      "category": "vehicles",
+      "acquisition_date": "2025-12-05",
+      "acquisition_cost": 485000000,
+      "salvage_value": 0,
+      "accumulated_depreciation": 72750000,
+      "wdv": 412250000,
+      "tax_rate": 15,
+      "nfrs_rate": null,
+      "nfrs_useful_life_years": 8,
+      "status": "active",
+      "location": "",
+      "depreciation_entries": [
+        {
+          "date": "2026-04-30",
+          "depreciation": 72750000,
+          "accumulated": 72750000,
+          "wdv": 412250000
+        }
+      ]
+    },
+    {
+      "id": "FA-005",
+      "name": "Dell Server Rack",
+      "category": "computer_it",
+      "acquisition_date": "2025-08-01",
+      "acquisition_cost": 150000000,
+      "salvage_value": 0,
+      "accumulated_depreciation": 49995000,
+      "wdv": 100005000,
+      "tax_rate": 33.33,
+      "nfrs_rate": null,
+      "nfrs_useful_life_years": 3,
+      "status": "active",
+      "location": "",
+      "depreciation_entries": [
+        {
+          "date": "2026-04-30",
+          "depreciation": 49995000,
+          "accumulated": 49995000,
+          "wdv": 100005000
+        }
+      ]
+    },
+    {
+      "id": "FA-006",
+      "name": "Office Building",
+      "category": "building",
+      "acquisition_date": "2025-07-16",
+      "acquisition_cost": 1000000000,
+      "salvage_value": 0,
+      "accumulated_depreciation": 50000000,
+      "wdv": 950000000,
+      "tax_rate": 5,
+      "nfrs_rate": null,
+      "nfrs_useful_life_years": 20,
+      "status": "active",
+      "location": "",
+      "depreciation_entries": [
+        {
+          "date": "2026-04-30",
+          "depreciation": 50000000,
+          "accumulated": 50000000,
+          "wdv": 950000000
+        }
+      ]
+    }
+  ],
+  "next_id": 7
+}

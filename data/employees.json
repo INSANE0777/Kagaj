@@ -1,0 +1,56 @@
+{
+  "employees": [
+    {
+      "id": "EMP-001",
+      "name": "Ram Bahadur Shrestha",
+      "pan": "987654321",
+      "citizenship": "29-01-75-12345",
+      "designation": "Managing Director",
+      "department": "Management",
+      "joining_date": "2020-01-15",
+      "basic_salary": 100000,
+      "dearness_allowance": 15000,
+      "housing_allowance": 12000,
+      "transport_allowance": 8000,
+      "other_allowance": 5000,
+      "ssf_registered": true,
+      "epf_registered": false,
+      "cit_contribution": 10000,
+      "status": "unmarried"
+    },
+    {
+      "id": "EMP-002",
+      "name": "Sita Sharma",
+      "pan": "112233445",
+      "designation": "Senior Developer",
+      "department": "Engineering",
+      "joining_date": "2021-03-01",
+      "basic_salary": 75000,
+      "dearness_allowance": 10000,
+      "housing_allowance": 8000,
+      "transport_allowance": 5000,
+      "other_allowance": 2000,
+      "ssf_registered": true,
+      "epf_registered": false,
+      "cit_contribution": 0,
+      "status": "unmarried"
+    },
+    {
+      "id": "EMP-003",
+      "name": "Hari Prasad Adhikari",
+      "pan": "556677889",
+      "designation": "Accountant",
+      "department": "Finance",
+      "joining_date": "2022-06-15",
+      "basic_salary": 50000,
+      "dearness_allowance": 8000,
+      "housing_allowance": 5000,
+      "transport_allowance": 3000,
+      "other_allowance": 0,
+      "ssf_registered": false,
+      "epf_registered": true,
+      "cit_contribution": 5000,
+      "status": "married"
+    }
+  ]
+}

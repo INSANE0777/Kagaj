@@ -13,7 +13,11 @@
     "fill-template": "node scripts/fill-templates.js",
     "parse-doc": "node scripts/parse-document.js",
     "esewa": "node integrations/digital-wallet.js",
-    "khalti": "node integrations/digital-wallet.js"
+    "khalti": "node integrations/digital-wallet.js",
+    "inventory": "node scripts/inventory.js",
+    "assets": "node scripts/asset-register.js",
+    "payroll": "node scripts/generate-payroll.js",
+    "cashflow": "node scripts/generate-cashflow.js"
   },
   "dependencies": {
     "marked": "^15.0.0",
